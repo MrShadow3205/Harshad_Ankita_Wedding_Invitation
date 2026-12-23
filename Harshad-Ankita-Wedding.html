@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#38121F" />
+<title>Harshad &amp; Ankita — 22 February 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Parisienne&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+<style>
+:root{
+  --wine:#38121F; --burg:#541B2A; --gold:#C49A54; --gold-l:#E4CB93; --gold-d:#8F6C2F;
+  --purple:#57304D; --ivory:#F8F0E2; --ivory-d:#EFE3CF; --marigold:#E7A92E; --verm:#B83A2E; --leaf:#65744B;
+  --ink:#2A1A1D; --ink-s:#6B5558;
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes',cursive; --names:'Parisienne','Great Vibes',cursive;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif; --deva:'Noto Serif Devanagari',serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --tileH:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23C49A54' stroke-width='1'%3E%3Cpath d='M0 2.5H40M0 17.5H40' opacity='.75'/%3E%3Cpath d='M20 4L28 10L20 16L12 10Z'/%3E%3C/g%3E%3Cg fill='%23C49A54'%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3Ccircle cx='0' cy='10' r='1.3'/%3E%3Ccircle cx='40' cy='10' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  --tileV:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40' viewBox='0 0 20 40'%3E%3Cg fill='none' stroke='%23C49A54' stroke-width='1'%3E%3Cpath d='M2.5 0V40M17.5 0V40' opacity='.75'/%3E%3Cpath d='M10 12L16 20L10 28L4 20Z'/%3E%3C/g%3E%3Cg fill='%23C49A54'%3E%3Ccircle cx='10' cy='20' r='2'/%3E%3Ccircle cx='10' cy='0' r='1.3'/%3E%3Ccircle cx='10' cy='40' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  --paithani:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23C49A54'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z' stroke-opacity='.4'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z' stroke-opacity='.65'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='2.4' fill='%23E4CB93' fill-opacity='.85'/%3E%3Cg fill='%23C49A54' fill-opacity='.6'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='56' cy='0' r='2'/%3E%3Ccircle cx='0' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wine);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{overflow-x:hidden;line-height:1.6}
+a{color:inherit}
+button{font:inherit;color:inherit}
+html.pre .h-el{visibility:hidden}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+.invite :focus-visible,.families :focus-visible,.p1 :focus-visible,.p2 :focus-visible,.venue :focus-visible{outline-color:var(--burg)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.pre .h-el,.h-el{visibility:visible!important;opacity:1!important;transform:none!important;filter:none!important}
+  .ph::after{display:none!important}
+}
+
+/* ---------- Shared type ---------- */
+.eyebrow{font-family:var(--sans);font-size:clamp(.66rem,1.2vw,.76rem);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.deva{font-family:var(--deva);font-weight:500}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}
+.w.free{overflow:visible;padding:0;margin:0}
+.c{display:inline-block}
+.ic{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Chrome: progress, dots, cursor, toast ---------- */
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1000;background:rgba(196,154,84,.14)}
+.progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold))}
+
+.dots{position:fixed;right:clamp(.7rem,1.6vw,1.4rem);top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:.9rem;padding:2px 0}
+.dots::before,.dots::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;transform:translateX(-50%);pointer-events:none}
+.dots::before{background:rgba(196,154,84,.24)}
+.dots::after{background:linear-gradient(180deg,var(--gold-d),var(--gold-l));transform-origin:50% 0;transform:translateX(-50%) scaleY(var(--dp,0));transition:transform .2s linear}
+.dots a{position:relative;z-index:1;display:block;width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:.55;box-shadow:0 0 0 1px rgba(56,18,31,.45);transition:opacity .3s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+.dots a::before{content:attr(data-label);position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;background:var(--wine);color:var(--gold-l);border:1px solid rgba(228,203,147,.22);padding:.3rem .65rem;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.dots a:hover::before,.dots a:focus-visible::before{opacity:1;transform:translateY(-50%)}
+.dots a:hover{opacity:1;transform:scale(1.45);box-shadow:0 0 12px rgba(228,203,147,.75),0 0 0 1px rgba(56,18,31,.45)}
+.dots a.on{opacity:1;transform:scale(1.55);background:var(--gold-l);box-shadow:0 0 14px rgba(228,203,147,.85),0 0 0 2px rgba(56,18,31,.5)}
+@media (max-width:900px){.dots{display:none}}
+
+.toast{position:fixed;left:50%;bottom:1.4rem;z-index:1300;transform:translate(-50%,16px);background:var(--wine);color:var(--gold-l);border:1px solid rgba(228,203,147,.4);padding:.7rem 1.4rem;border-radius:99px;font-size:.78rem;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;border-radius:50%;display:none;transform:translate3d(-100px,-100px,0)}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--gold);background:rgba(231,169,46,0);transition:background .3s var(--ease),border-color .3s var(--ease)}
+.cur-ring.big{background:rgba(231,169,46,.16);border-color:var(--gold-l)}
+@media (hover:hover) and (pointer:fine){
+  html.cursor .cur-dot,html.cursor .cur-ring{display:block}
+  html.cursor,html.cursor a,html.cursor button{cursor:none}
+}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;padding:.95rem 1.7rem;border-radius:99px;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid currentColor;background:transparent;transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease);touch-action:manipulation}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(228,203,147,.38) 50%,transparent 80%);transform:translateX(-125%);transition:transform .75s var(--ease);pointer-events:none}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(125%)}
+.btn-dark{color:var(--burg);border-color:rgba(84,27,42,.45);background:rgba(255,255,255,.45)}
+.btn-dark:hover,.btn-dark:focus-visible{background:var(--burg);color:var(--ivory);box-shadow:0 12px 28px rgba(84,27,42,.24),0 0 18px rgba(196,154,84,.28)}
+.btn-haldi{color:#6B4308;border-color:rgba(107,67,8,.45);background:rgba(255,255,255,.45)}
+.btn-haldi:hover,.btn-haldi:focus-visible{background:#6B4308;color:#FBEFC8;box-shadow:0 12px 26px rgba(107,67,8,.24),0 0 18px rgba(231,169,46,.35)}
+.btn-gold{color:var(--gold-l);border-color:rgba(228,203,147,.6);background:rgba(56,18,31,.5)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-l);color:var(--wine);box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 22px rgba(228,203,147,.42)}
+
+/* ---------- Paithani-inspired frame ---------- */
+.pz{position:absolute;inset:clamp(10px,1.6vw,18px);pointer-events:none;--b:20px}
+.pz i{position:absolute;display:block}
+.pz .t,.pz .b{left:var(--b);right:var(--b);height:var(--b);background:var(--tileH) repeat-x center}
+.pz .t{top:0}.pz .b{bottom:0}
+.pz .l,.pz .r{top:var(--b);bottom:var(--b);width:var(--b);background:var(--tileV) repeat-y center}
+.pz .l{left:0}.pz .r{right:0}
+.pz svg{position:absolute;width:var(--b);height:var(--b);stroke:var(--gold);fill:none}
+.pz .tl{left:0;top:0}.pz .tr{right:0;top:0}.pz .bl{left:0;bottom:0}.pz .br{right:0;bottom:0}
+.pz::after{content:"";position:absolute;inset:calc(var(--b) + 7px);border:1px solid rgba(196,154,84,.35)}
+
+section .cue i,section .flour-wrap::before,section .ph::after,section .coin-3d{animation-play-state:paused}
+section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::after,section.in-view .coin-3d{animation-play-state:running}
+
+/* ============ 1. HERO (3D WebGL Mandala + Sculpted Brass Diyas) ============ */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4f1829 0%,var(--wine) 54%,#1b070e 100%);text-align:center}
+.hero-stage{position:absolute;inset:0;will-change:transform,opacity;perspective:1200px}
+.gl-hero{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.hero-center{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:3rem 1.2rem;transform-style:preserve-3d}
+.arch-3d{position:relative;width:min(88vw,460px);min-height:min(76svh,640px);padding:clamp(3.2rem,9svh,4.8rem) clamp(1.8rem,5vw,3rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;border-radius:999px 999px 18px 18px;transform-style:preserve-3d;
+  background:radial-gradient(ellipse at 50% 25%,rgba(82,24,41,.93),rgba(36,10,18,.95) 72%);
+  border:1.5px solid rgba(228,203,147,.55);
+  box-shadow:
+    inset 0 0 0 10px rgba(56,18,31,.45),
+    inset 0 0 0 11px rgba(196,154,84,.4),
+    inset 0 28px 60px rgba(228,203,147,.12),
+    inset 0 -30px 70px rgba(0,0,0,.55),
+    0 32px 90px rgba(0,0,0,.58),
+    0 0 60px rgba(231,169,46,.12)}
+.arch-3d::before{content:"";position:absolute;inset:-9px;border-radius:999px 999px 24px 24px;border:1px solid rgba(196,154,84,.36);pointer-events:none;transform:translateZ(-18px)}
+.arch-3d .eyebrow{font-size:clamp(.58rem,1.5vw,.7rem);letter-spacing:.24em;color:var(--gold-l);transform:translateZ(18px)}
+.mono{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:clamp(1.5rem,5.2vw,2.1rem);color:var(--gold-l);letter-spacing:.12em;transform:translateZ(24px)}
+.mono i{font-family:var(--script);font-style:normal;color:var(--gold);font-size:1.15em}
+.mono::before,.mono::after{content:"";width:clamp(24px,7vw,44px);height:1px;background:linear-gradient(90deg,transparent,var(--gold-l))}
+.mono::after{transform:scaleX(-1)}
+.hero-names{font-family:var(--names);font-weight:400;font-size:clamp(3rem,13vw,5rem);line-height:1.08;color:var(--ivory);text-shadow:0 8px 26px rgba(0,0,0,.55),0 1px 0 rgba(228,203,147,.55);display:flex;flex-direction:column;align-items:center;transform:translateZ(36px)}
+.hero-names .amp{font-size:.5em;color:var(--gold-l);line-height:.9}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,2.6vw,1.12rem);color:rgba(248,240,226,.85);letter-spacing:.05em;margin-top:.2rem;transform:translateZ(20px)}
+.hero-date{font-size:clamp(.68rem,1.8vw,.8rem);font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-l);padding:.55rem 1.4rem;border-top:1px solid rgba(228,203,147,.42);border-bottom:1px solid rgba(228,203,147,.42);margin-top:.3rem;transform:translateZ(22px)}
+.hero-marathi{font-family:var(--deva);font-weight:500;font-size:clamp(.8rem,2.5vw,1.02rem);color:var(--gold-l);line-height:1.6;margin-top:.55rem;text-shadow:0 2px 12px rgba(20,4,10,.9);transform:translateZ(24px)}
+.cue{position:absolute;left:50%;bottom:2.2svh;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--gold-l);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase}
+.cue i{width:1px;height:26px;background:linear-gradient(var(--gold-l),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:480px){.cue{display:none}}
+
+/* ============ 2. PATRIKA (3D embossed card + sculptural brass Kalash) ============ */
+.invite{position:relative;background:radial-gradient(ellipse at 50% 0%,#fff9ee,var(--ivory) 65%,#e9dac2 100%);color:var(--ink);padding:clamp(5.5rem,12vw,9rem) 1.1rem clamp(5rem,10vw,8rem);overflow:hidden;perspective:1200px}
+.patrika{position:relative;max-width:780px;margin:0 auto;padding:clamp(3.6rem,8vw,6rem) clamp(2.2rem,7vw,5.5rem);text-align:center;transform-style:preserve-3d;
+  background:radial-gradient(ellipse at 50% 10%,#fffcf6,var(--ivory) 70%);
+  box-shadow:0 36px 90px rgba(56,18,31,.16),0 8px 20px rgba(84,27,42,.08),inset 0 1px 0 rgba(255,255,255,.9)}
+.patrika .pz{inset:clamp(8px,1.4vw,14px)}
+
+.kalash-3d{position:relative;width:clamp(130px,23vw,170px);aspect-ratio:1/1.08;margin:-.6rem auto .6rem;display:grid;place-items:center}
+
+.pat-title{font-family:var(--deva);font-weight:500;font-size:clamp(2rem,6.5vw,3.4rem);color:var(--burg);line-height:1.3}
+.invite .eyebrow{color:var(--gold-d);display:block;margin:.7rem 0 1.4rem}
+.pat-line{font-family:var(--serif);font-size:clamp(1.2rem,3.2vw,1.7rem);color:var(--ink-s);line-height:1.4;margin-bottom:.5rem}
+.pat-names{margin:1.5rem 0 1rem;display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.pat-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,6.2vw,3.6rem);color:var(--burg);line-height:1.1}
+.pat-amp{font-family:var(--script);font-size:clamp(2.2rem,5vw,3.2rem);color:var(--gold);line-height:1}
+.gold-rule{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.8rem auto 0;width:min(240px,70%)}
+.gold-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.gold-rule i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.gold-rule b{width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold-l),var(--gold-d));box-shadow:0 2px 8px rgba(143,108,47,.45)}
+
+/* ============ 3. FAMILIES (3D Recessed Niches + Thick Brass Coin) ============ */
+.families{position:relative;min-height:100svh;background:var(--ivory);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;perspective:1200px}
+.fam-head{text-align:center;padding:clamp(2.2rem,6svh,4.5rem) 1rem clamp(1rem,2.5svh,2rem)}
+.fam-head .eyebrow{color:var(--gold-d);display:block;margin-bottom:.5rem}
+.fam-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--burg);line-height:1.1}
+.fam-split{position:relative;flex:1;display:grid;grid-template-columns:1fr 160px 1fr;align-items:stretch;padding:0 clamp(.6rem,2vw,1.5rem) clamp(1rem,3svh,2.4rem)}
+.fam{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(2.6rem,6svh,4rem) clamp(2rem,4vw,3.5rem);transform-style:preserve-3d}
+.fam-l{background:linear-gradient(160deg,#FBF5EA,var(--ivory-d))}
+.fam-r{background:linear-gradient(200deg,#F6E8DA,#EBD9C6)}
+
+.ph{position:relative;overflow:hidden;width:min(100%,340px,36svh);flex:none;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;
+  border:2px solid rgba(196,154,84,.88);
+  background:radial-gradient(ellipse at 50% 30%,#fffdf8 0%,#efe2ca 64%,#d5bb92 100%);
+  box-shadow:
+    inset 0 18px 34px rgba(56,18,31,.2),
+    inset 0 -10px 24px rgba(255,255,255,.55),
+    inset 0 0 0 9px rgba(248,240,226,.55),
+    inset 0 0 0 10px rgba(196,154,84,.48),
+    0 22px 44px rgba(56,18,31,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;margin-bottom:1.3rem;transform-style:preserve-3d}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 7px rgba(248,240,226,.7),inset 0 0 0 8px rgba(196,154,84,.75)}
+.ph::after{z-index:2;content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 35%,rgba(228,203,147,.36) 50%,transparent 65%);transform:translateX(-110%);animation:shimmer 7s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.ph-orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,#c49a54 62%,#7a561a);box-shadow:0 6px 14px rgba(84,27,42,.26)}
+.ph span{position:relative;z-index:1;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);padding:0 1rem;line-height:1.6}
+.ph span::before{content:"";display:block;width:24px;height:1px;background:rgba(196,154,84,.55);margin:0 auto .5rem}
+
+.fam-role{font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-bottom:.7rem}
+.fam-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.6rem);color:var(--burg);line-height:1.12;margin-bottom:.7rem}
+.fam-par{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.7vw,1.25rem);color:var(--ink-s)}
+.fam-mid{position:relative;display:flex;align-items:center;justify-content:center;perspective:900px}
+.fam-mid .line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold) 15%,var(--gold) 85%,transparent);transform-origin:50% 50%}
+
+.coin-3d{position:relative;z-index:2;width:128px;height:128px;transform-style:preserve-3d;animation:coinSway 7s ease-in-out infinite alternate}
+@keyframes coinSway{from{transform:rotateY(-18deg) rotateX(6deg)}to{transform:rotateY(18deg) rotateX(-6deg)}}
+.coin-face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;
+  background:radial-gradient(circle at 32% 28%,#fff3cf 0%,#e4cb93 28%,#c49a54 62%,#835f24 100%);
+  box-shadow:inset 0 0 0 7px rgba(248,240,226,.32),inset 0 0 0 8px rgba(84,27,42,.35),inset 0 -8px 18px rgba(56,18,31,.35),0 18px 34px rgba(56,18,31,.28)}
+.coin-rim{position:absolute;inset:0;border-radius:50%;transform:translateZ(-8px);background:linear-gradient(135deg,#6f4d18,#d8b56c,#5f4013)}
+.coin-face .mono2{display:flex;align-items:center;gap:.15rem;font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--wine);text-shadow:0 1px 0 rgba(255,244,214,.75)}
+.coin-face .mono2 i{font-family:var(--script);font-style:normal;color:var(--burg);font-size:1.25em}
+@media (max-width:900px){
+  .families{min-height:auto}
+  .fam-split{grid-template-columns:1fr;gap:.4rem;padding-bottom:3rem}
+  .fam{padding:3.2rem 1.8rem}
+  .ph{width:min(100%,320px)}
+  .fam-mid{height:170px}
+}
+
+/* ============ 4. CELEBRATIONS (Fine-Art WebGL 3D Sculptures) ============ */
+.cel{position:relative;background:var(--ivory);color:var(--ink);height:100svh;overflow:hidden}
+.cel-track{position:relative;display:flex;height:100%;width:max-content;will-change:transform}
+.pnl{position:relative;flex:0 0 100vw;height:100%;display:grid;place-items:center}
+.pnl-bg{position:absolute;inset:0;overflow:hidden}
+.pnl-bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.pnl-in{position:relative;z-index:2;width:min(1140px,90vw);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.pnl-vis{position:relative;width:100%;aspect-ratio:1;max-width:440px;margin:0 auto;display:grid;place-items:center;perspective:1000px}
+.gl-obj{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl-fallback{display:none;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3cf,#c49a54 58%,#6f4d18);box-shadow:0 24px 48px rgba(56,18,31,.3)}
+.no-gl .gl-fallback{display:block}
+.no-gl .gl-obj{display:none}
+
+.node{position:absolute;left:50%;bottom:calc(11svh - 9px);width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);border:1.5px solid var(--gold);background:var(--ivory);z-index:3}
+.thread-h{position:absolute;left:0;bottom:calc(11svh - 30px);height:60px;width:400vw;z-index:2;pointer-events:none}
+.thread-h svg{width:100%;height:100%;overflow:visible}
+.thread-h .base{stroke:rgba(196,154,84,.3);fill:none;stroke-width:1.2}
+.thread-h .prog{stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round}
+.p0{background:linear-gradient(180deg,var(--ivory),var(--ivory-d))}
+.p0 .pnl-in{grid-template-columns:1fr;text-align:center;justify-items:center}
+.p0 h2{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8.5vw,7rem);line-height:1;color:var(--burg)}
+.p0 .eyebrow{color:var(--gold-d)}
+.p0 p.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--ink-s);max-width:34rem}
+.p0 .hint{display:flex;align-items:center;gap:.8rem;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);margin-top:1rem}
+.p0 .hint i{display:block;width:60px;height:1px;background:var(--gold)}
+.ev-tag{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+.ev-tag .n{font-size:.68rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase}
+.ev-tag .mr{font-family:var(--deva);font-weight:500;font-size:1.35rem}
+.ev-date{display:flex;align-items:center;gap:1.1rem;margin-bottom:.4rem}
+.ev-day{font-family:var(--serif);font-weight:400;font-size:clamp(4.4rem,10vw,8.4rem);line-height:.9;font-variant-numeric:lining-nums tabular-nums}
+.ev-my{display:flex;flex-direction:column;gap:.15rem;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border-left:1px solid currentColor;padding-left:1.1rem}
+.ev-my span{overflow:hidden;display:block}.ev-my b{display:block}
+.ev-title{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.05;margin:.3rem 0 1.2rem}
+.ev-rows{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem;font-size:.96rem;line-height:1.5}
+.ev-row{display:flex;gap:.75rem;align-items:flex-start}
+.ev-row .ic{margin-top:.2rem}
+.p1{background:linear-gradient(135deg,#FBF5E8 0%,#F0DEC0 100%);color:var(--ink)}
+.p1 .ev-tag,.p1 .ev-my{color:var(--gold-d)}
+.p1 .ev-title,.p1 .ev-day{color:var(--burg)}
+.p2{background:linear-gradient(150deg,#FBEBB6 0%,#F5CC6A 55%,#EFAF3A 100%);color:#3D2605}
+.p2 .ev-tag,.p2 .ev-my{color:#7A4B07}
+.p2 .ev-title,.p2 .ev-day{color:#5B3503}
+.p3{background:radial-gradient(ellipse at 62% 45%,#6c3b60 0%,var(--purple) 30%,var(--burg) 62%,var(--wine) 100%);color:var(--ivory)}
+.p3 .ev-tag,.p3 .ev-my{color:var(--gold-l)}
+.p3 .ev-title,.p3 .ev-day{color:var(--ivory)}
+.p3 .node{background:var(--wine)}
+
+/* calendar popover */
+.cal{position:relative;display:inline-block}
+.cal-menu{position:absolute;left:0;top:calc(100% + .6rem);z-index:40;min-width:15rem;max-width:min(19rem,calc(100vw - 4.5rem));display:none;flex-direction:column;background:var(--wine);border:1px solid rgba(228,203,147,.45);border-radius:16px;padding:.4rem;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.cal.open .cal-menu{display:flex}
+.cal-menu a,.cal-menu button{display:block;width:100%;text-align:left;text-decoration:none;background:none;border:0;cursor:pointer;color:var(--ivory);padding:.85rem 1rem;border-radius:11px;font-size:.86rem;letter-spacing:.03em;touch-action:manipulation;transition:background .2s}
+.cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:rgba(228,203,147,.18);outline:2px solid var(--gold-l);outline-offset:-2px}
+@media (max-width:900px){
+  .cel{height:auto;overflow:visible}
+  .cel-track{position:relative;display:block;width:auto}
+  .pnl{display:block;height:auto;min-height:0;padding:4.8rem 1.25rem 4.2rem 3.3rem}
+  .p0{padding:6rem 1.25rem 3.5rem}
+  .pnl-in{grid-template-columns:1fr;width:100%;gap:1.8rem}
+  .pnl-vis{max-width:300px}
+  .thread-h{display:none}
+  .node{left:22px;bottom:auto;top:5.25rem;margin-left:-9px}
+  .p0 .node{display:none}
+  .cel-thread-v{display:block;position:absolute;left:22px;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(196,154,84,.28);z-index:2;pointer-events:none}
+  .cel-thread-v i{display:block;height:100%;background:linear-gradient(var(--gold-d),var(--gold),var(--gold-l));transform-origin:top;transform:scaleY(0)}
+}
+@media (min-width:901px){.cel-thread-v{display:none}}
+
+/* ============ 5. ANTARPAT (3D Folding Silk Curtains) ============ */
+.antarpat{position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#4a1626,var(--wine) 70%,#1b070e);perspective:1400px}
+.ap-glow{position:absolute;left:50%;top:50%;width:min(130vw,1000px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,rgba(228,203,147,.5) 0%,rgba(231,169,46,.2) 34%,transparent 64%)}
+.ap-cloth{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(92vw,900px);height:min(72svh,600px);display:flex;z-index:2;transform-style:preserve-3d}
+.ap-half{position:relative;flex:1;overflow:hidden;background:var(--paithani),linear-gradient(180deg,#6b3d61,#3d1f36);box-shadow:0 28px 70px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.28)}
+.ap-half.l{transform-origin:0 50%}
+.ap-half.r{transform-origin:100% 50%}
+.ap-half .pleat{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(255,255,255,.06) 3px 22px,rgba(0,0,0,.18) 22px 42px)}
+.ap-half::after{content:"";position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(180deg,var(--gold-d),var(--gold-l),var(--gold-d));box-shadow:0 0 18px rgba(228,203,147,.55)}
+.ap-half.l::after{right:0}.ap-half.r::after{left:0}
+.ap-half .pz{inset:12px;--b:18px}
+.ap-half.l .pz .r,.ap-half.l .pz .tr,.ap-half.l .pz .br{display:none}
+.ap-half.r .pz .l,.ap-half.r .pz .tl,.ap-half.r .pz .bl{display:none}
+.ap-half.l .pz .t,.ap-half.l .pz .b{right:0}
+.ap-half.r .pz .t,.ap-half.r .pz .b{left:0}
+.ap-half .pz::after{display:none}
+.ap-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;pointer-events:none;transform-style:preserve-3d}
+.ap-names{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2vw,1.4rem);font-family:var(--names);font-size:clamp(1.95rem,6.6vw,5rem);line-height:1.1;color:var(--ivory);text-shadow:0 6px 28px rgba(20,4,10,.95),0 0 8px rgba(228,203,147,.35);white-space:nowrap}
+.ap-names .amp{color:var(--gold-l);font-size:.7em}
+.ap-line{font-family:var(--deva);font-weight:500;font-size:clamp(1.05rem,3vw,1.9rem);line-height:1.6;color:var(--gold-l);text-align:center;padding:0 1rem;max-width:44rem;text-shadow:0 2px 14px rgba(20,4,10,.95)}
+.ap-eyebrow{position:absolute;bottom:clamp(1.2rem,4svh,2.4rem);left:0;right:0;text-align:center;z-index:5}
+
+/* ============ 6. VENUE (3D Extruded Wada Courtyard Diorama) ============ */
+.venue{position:relative;background:var(--ivory);color:var(--ink);padding:clamp(5rem,10vw,8rem) 1.25rem;overflow:hidden}
+.venue-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.vwrap{position:relative;justify-self:center;width:min(100%,400px);perspective:1100px}
+.v-diorama{position:relative;aspect-ratio:2/3;border-radius:999px 999px 14px 14px;overflow:hidden;transform-style:preserve-3d;
+  background:linear-gradient(180deg,#4c2944 0%,#b8584f 44%,#f0b66e 84%,#3a131f 100%);
+  border:2px solid rgba(196,154,84,.85);
+  box-shadow:inset 0 0 0 10px rgba(56,18,31,.25),inset 0 28px 60px rgba(255,220,160,.25),inset 0 -30px 70px rgba(32,10,18,.6),0 30px 70px rgba(56,18,31,.24)}
+.v-sun{position:absolute;right:18%;top:28%;width:86px;height:86px;border-radius:50%;transform:translateZ(-40px);
+  background:radial-gradient(circle at 40% 38%,#fff6d8 0%,#f7cd84 52%,rgba(240,182,110,0) 100%);box-shadow:0 0 60px rgba(255,214,132,.7)}
+.v-hill{position:absolute;left:-8%;right:-8%;bottom:24%;height:34%;border-radius:50% 60% 0 0;transform:translateZ(-20px);background:linear-gradient(180deg,#6e3a4f,#471f31)}
+.v-wall{position:absolute;left:16%;right:16%;bottom:0;height:44%;transform:translateZ(20px);
+  background:linear-gradient(180deg,#4a1828,#2a0b14);border-top:4px solid var(--gold);box-shadow:0 -12px 30px rgba(0,0,0,.35)}
+.v-roof{position:absolute;left:10%;right:10%;bottom:43%;height:9%;transform:translateZ(28px);
+  clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:linear-gradient(180deg,#2d0e18,#5b2535);border-bottom:2px solid var(--gold-l)}
+.v-wins{position:absolute;left:10%;right:10%;top:16%;display:flex;justify-content:space-around}
+.v-wins i{width:28px;height:36px;border-radius:999px 999px 3px 3px;background:radial-gradient(circle at 50% 65%,#fff1b8,#e7a92e 65%,#9e5b14);box-shadow:0 0 18px rgba(255,210,122,.75),inset 0 0 6px rgba(0,0,0,.3)}
+.v-door{position:absolute;left:50%;bottom:0;width:58px;height:96px;transform:translateX(-50%) translateZ(26px);border-radius:999px 999px 0 0;
+  background:linear-gradient(180deg,#f5cc7a,#a66c26);border:3px solid #6b3f0e;box-shadow:0 0 28px rgba(255,210,122,.6),inset 0 10px 18px rgba(56,18,31,.4)}
+.v-pillar{position:absolute;bottom:0;width:10px;height:52%;background:linear-gradient(90deg,#6e4e18,#e4cb93 48%,#8f6c2f);transform:translateZ(36px);box-shadow:0 0 16px rgba(0,0,0,.4)}
+.v-pillar.l{left:22%}.v-pillar.r{right:22%}
+.v-lantern{position:absolute;bottom:48%;width:12px;height:18px;border-radius:40%;transform:translateZ(42px);
+  background:radial-gradient(circle,#fff6d4,#e7a92e 65%,#9c5f14);box-shadow:0 0 24px rgba(255,210,122,.95)}
+.v-lantern.l{left:26%}.v-lantern.r{right:26%}
+.v-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:9;transform:translateZ(1px)}
+.vcap{display:flex;align-items:center;justify-content:center;gap:.65rem;margin-top:1.1rem;padding:.45rem .85rem;text-align:center;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);border-top:1px solid rgba(196,154,84,.38);border-bottom:1px solid rgba(196,154,84,.38);background:rgba(255,252,245,.45)}
+.venue .eyebrow{color:var(--gold-d);display:block;margin-bottom:.8rem}
+.v-name{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1.6rem,4vw,2.8rem);color:var(--burg);line-height:1.1}
+.v-city{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(3rem,8vw,6.2rem);color:var(--gold-d);line-height:.95;margin:.2rem 0 1.2rem}
+.v-when{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--burg);margin-bottom:1.3rem}
+.v-addr{font-family:var(--serif);font-size:clamp(1.08rem,1.8vw,1.25rem);color:var(--ink-s);line-height:1.65;max-width:30rem;border-left:2px solid var(--gold);padding-left:1.2rem;margin-bottom:2rem}
+@media (max-width:900px){.venue-in{grid-template-columns:1fr}.vwrap{width:min(78%,340px)}}
+
+/* ============ 7. FINALE ============ */
+.finale{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:5rem 1.25rem;background:radial-gradient(ellipse at 50% 55%,var(--burg) 0%,var(--wine) 58%,#1b070e 100%)}
+.finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fin-in{text-shadow:0 4px 20px rgba(20,4,10,.95);position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.1rem;max-width:44rem}
+.fin-mr{font-family:var(--deva);font-weight:500;font-size:clamp(2.3rem,8.4vw,5.4rem);line-height:1.3;color:var(--gold-l)}
+.fin-quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.6rem);color:rgba(248,240,226,.85)}
+.fin-names{font-weight:400;font-family:var(--names);font-size:clamp(2rem,10.2vw,5.4rem);white-space:nowrap;line-height:1.1;color:var(--ivory);text-shadow:0 6px 28px rgba(20,4,10,.95),0 0 12px rgba(228,203,147,.25)}
+.fin-date{font-size:clamp(.72rem,1.8vw,.86rem);font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-l);padding:.6rem 1.5rem;border-top:1px solid rgba(228,203,147,.4);border-bottom:1px solid rgba(228,203,147,.4)}
+.fin-note{font-size:clamp(.72rem,1.5vw,.82rem);letter-spacing:.22em;text-transform:uppercase;color:rgba(248,240,226,.9)}
+.flour-wrap{position:relative;width:min(320px,76vw);height:42px;margin-top:.6rem;display:flex;align-items:center;justify-content:center;gap:.9rem}
+.flour-wrap::before{content:"";position:absolute;left:50%;top:50%;width:170%;height:340%;translate:-50% -50%;background:radial-gradient(ellipse,rgba(228,203,147,.36),rgba(231,169,46,.1) 40%,transparent 68%);animation:glow 4.8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.38;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+.flour-wrap i{position:relative;flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l))}
+.flour-wrap i:last-child{background:linear-gradient(270deg,transparent,var(--gold-l))}
+.flour-wrap b{position:relative;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d6,#c49a54 62%,#6e4d16);box-shadow:0 0 22px rgba(228,203,147,.75)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M12 11v6M9 14h6"/></symbol>
+    <symbol id="corner" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5v15M2.5 10h15" opacity=".5"/><circle cx="10" cy="10" r="2.4" fill="#C49A54" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<nav class="dots" id="dotNav" aria-label="Chapters">
+  <a href="#hero" data-label="Opening"></a>
+  <a href="#invitation" data-label="Invitation"></a>
+  <a href="#families" data-label="Families"></a>
+  <a href="#celebrations" data-label="Celebrations"></a>
+  <a href="#antarpat" data-label="Antarpat"></a>
+  <a href="#venue" data-label="Venue"></a>
+  <a href="#finale" data-label="Finale"></a>
+</nav>
+<div class="cur-dot" aria-hidden="true"></div><div class="cur-ring" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main>
+<!-- ===================== 1. OPENING (3D WebGL Mandala + Sculpted Brass Diyas) ===================== -->
+<section class="hero in-view" id="hero" aria-label="Opening">
+  <div class="hero-stage" id="heroStage">
+    <canvas class="gl-hero" id="heroGL" aria-hidden="true"></canvas>
+    <div class="hero-center">
+      <div class="arch-3d tilt" id="heroArch">
+        <p class="eyebrow h-el">The Wedding Celebration of</p>
+        <div class="mono h-el" aria-label="H and A"><span>H</span><i>&amp;</i><span>A</span></div>
+        <h1 class="hero-names"><span id="nmH" class="h-el">Harshad</span><span class="amp h-el">&amp;</span><span id="nmA" class="h-el">Ankita</span></h1>
+        <p class="hero-sub h-el">Request the honour of your presence</p>
+        <p class="hero-date h-el">22 February 2027</p>
+        <p class="hero-marathi h-el" id="heroMr" lang="mr">सनई चौघडे वाजती, मंगल क्षण सजती...</p>
+      </div>
+    </div>
+    <div class="cue h-el" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- ===================== 2. PATRIKA (3D Kalash Sculpture) ===================== -->
+<section class="invite" id="invitation" aria-label="The invitation">
+  <div class="patrika" id="patrika">
+    <div class="pz" aria-hidden="true"></div>
+    <div class="kalash-3d" aria-hidden="true"><canvas class="gl-obj" id="glKalash"></canvas><i class="gl-fallback"></i></div>
+    <p class="pat-title" id="patTitle" lang="mr">शुभ विवाह</p>
+    <span class="eyebrow" id="patEy">An Auspicious Union</span>
+    <p class="pat-line">With the blessings of our families</p>
+    <p class="pat-line">We joyfully invite you to celebrate the union of</p>
+    <div class="pat-names">
+      <h2 class="pat-name">Harshad Rupesh Jadhav</h2>
+      <div class="pat-amp">&amp;</div>
+      <h2 class="pat-name">Ankita Sudhir Raul</h2>
+    </div>
+    <div class="gold-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+  </div>
+</section>
+
+<!-- ===================== 3. TWO FAMILIES (3D Recessed Niches + Thick Brass Coin) ===================== -->
+<section class="families" id="families" aria-label="The families">
+  <div class="fam-head">
+    <span class="eyebrow">With Love &amp; Blessings</span>
+    <h2>Two Families, One Forever</h2>
+  </div>
+  <div class="fam-split">
+    <article class="fam fam-l">
+      <div class="pz" aria-hidden="true"></div>
+      <div class="ph tilt">
+        <!-- PHOTO: images/groom.jpg -->
+        <img src="images/groom.jpg" alt="Harshad Rupesh Jadhav" onerror="this.remove()">
+        <i class="ph-orb" aria-hidden="true"></i>
+      </div>
+      <span class="fam-role">The Groom</span>
+      <h3 class="fam-name">Harshad Rupesh Jadhav</h3>
+      <p class="fam-par">Son of Rupali &amp; Rupesh Jadhav</p>
+    </article>
+    <div class="fam-mid" aria-hidden="true">
+      <i class="line"></i>
+      <div class="coin-3d">
+        <div class="coin-rim"></div>
+        <div class="coin-face"><div class="mono2"><span>H</span><i>&amp;</i><span>A</span></div></div>
+      </div>
+    </div>
+    <article class="fam fam-r">
+      <div class="pz" aria-hidden="true"></div>
+      <div class="ph tilt">
+        <!-- PHOTO: images/bride.jpg -->
+        <img src="images/bride.jpg" alt="Ankita Sudhir Raul" onerror="this.remove()">
+        <i class="ph-orb" aria-hidden="true"></i>
+      </div>
+      <span class="fam-role">The Bride</span>
+      <h3 class="fam-name">Ankita Sudhir Raul</h3>
+      <p class="fam-par">Daughter of Sidhika &amp; Sudhir Raul</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== 4. CELEBRATIONS (Fine-Art WebGL 3D Sculptures) ===================== -->
+<section class="cel" id="celebrations" aria-label="The celebrations">
+  <div class="cel-track" id="track">
+    <div class="thread-h" aria-hidden="true"><svg><path class="base"/><path class="prog" pathLength="1"/></svg></div>
+
+    <div class="pnl p0">
+      <div class="pnl-in">
+        <span class="eyebrow">Wedding Itinerary</span>
+        <h2 id="celTitle">The Celebrations</h2>
+        <p class="sub">Join us as we celebrate every sacred ritual and joyous moment.</p>
+        <div class="hint"><i></i><span>Scroll to begin</span><i></i></div>
+      </div>
+    </div>
+
+    <div class="pnl p1" id="ev-engagement">
+      <div class="cel-thread-v" aria-hidden="true"><i></i></div>
+      <span class="node" aria-hidden="true"></span>
+      <div class="pnl-in">
+        <div class="pnl-txt">
+          <div class="ev-tag"><span class="n">Ceremony 01</span><span class="mr" lang="mr">सगाई</span></div>
+          <div class="ev-date"><span class="ev-day" data-to="7">07</span><div class="ev-my"><span><b style="font-weight:500">February 2027</b></span><span><b style="font-weight:500">Sunday</b></span></div></div>
+          <h3 class="ev-title">Engagement</h3>
+          <div class="ev-rows">
+            <div class="ev-row"><svg class="ic"><use href="#i-cal"/></svg><span>Sunday, 7 February 2027</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>11:00 AM</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Gold Finch</span></div>
+          </div>
+          <div class="cal" data-event="engagement"><button type="button" class="btn btn-dark mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-engagement"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-engagement" role="menu" aria-label="Add Engagement to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+        </div>
+        <div class="pnl-vis"><canvas class="gl-obj" id="glRings" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div class="pnl p2" id="ev-haldi">
+      <div class="pnl-bg"><canvas id="haldiPetals" aria-hidden="true"></canvas></div>
+      <span class="node" aria-hidden="true"></span>
+      <div class="pnl-in">
+        <div class="pnl-txt">
+          <div class="ev-tag"><span class="n">Ceremony 02</span><span class="mr" lang="mr">हल्दी</span></div>
+          <div class="ev-date"><span class="ev-day" data-to="20">20</span><div class="ev-my"><span><b style="font-weight:500">February 2027</b></span><span><b style="font-weight:500">Saturday</b></span></div></div>
+          <h3 class="ev-title">Haldi</h3>
+          <div class="ev-rows">
+            <div class="ev-row"><svg class="ic"><use href="#i-cal"/></svg><span>Saturday, 20 February 2027</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>6:00 PM</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Shree Sai Society Compound</span></div>
+          </div>
+          <div class="cal" data-event="haldi"><button type="button" class="btn btn-haldi mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-haldi"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-haldi" role="menu" aria-label="Add Haldi to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+        </div>
+        <div class="pnl-vis"><canvas class="gl-obj" id="glMarigold" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
+      </div>
+    </div>
+
+    <div class="pnl p3" id="ev-wedding">
+      <span class="node" aria-hidden="true"></span>
+      <div class="pnl-in">
+        <div class="pnl-txt">
+          <div class="ev-tag"><span class="n">Ceremony 03</span><span class="mr" lang="mr">विवाह</span></div>
+          <div class="ev-date"><span class="ev-day" data-to="22">22</span><div class="ev-my"><span><b style="font-weight:500">February 2027</b></span><span><b style="font-weight:500">Monday</b></span></div></div>
+          <h3 class="ev-title">Wedding</h3>
+          <div class="ev-rows">
+            <div class="ev-row"><svg class="ic"><use href="#i-cal"/></svg><span>Monday, 22 February 2027</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>12:23 PM</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Joglekar Cottage, Alibaug</span></div>
+          </div>
+          <div class="cal" data-event="wedding"><button type="button" class="btn btn-gold mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-wedding"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-wedding" role="menu" aria-label="Add Wedding to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+        </div>
+        <div class="pnl-vis"><canvas class="gl-obj" id="glMandap" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. ANTARPAT (3D Folding Silk Curtains) ===================== -->
+<section class="antarpat" id="antarpat" aria-label="The Antarpat">
+  <div class="ap-glow" id="apGlow"></div>
+  <div class="ap-cloth" id="apCloth" aria-hidden="true">
+    <div class="ap-half l"><div class="pleat"></div><div class="pz"></div></div>
+    <div class="ap-half r"><div class="pleat"></div><div class="pz"></div></div>
+  </div>
+  <div class="ap-center">
+    <div class="ap-names" id="apNames"><span class="ap-h" id="apH">Harshad</span><span class="amp" id="apAmp">&amp;</span><span class="ap-a" id="apA">Ankita</span></div>
+    <p class="ap-line" id="apLine" lang="mr">दोन जीव, एक नातं, सात जन्मांची साथ.</p>
+  </div>
+  <p class="ap-eyebrow eyebrow" id="apEy">The Antarpat</p>
+</section>
+
+<!-- ===================== 6. VENUE (3D Extruded Wada Courtyard Diorama) ===================== -->
+<section class="venue" id="venue" aria-label="The venue">
+  <div class="venue-in">
+    <div class="vwrap">
+      <div class="v-diorama tilt" id="vframe" role="img" aria-label="Joglekar Cottage, Alibaug">
+        <!-- PHOTO: images/cottage.jpg -->
+        <img class="v-photo" src="images/cottage.jpg" alt="Joglekar Cottage, Alibaug" onload="document.querySelector('.vcap').textContent='Joglekar Cottage, Alibaug'" onerror="this.remove()">
+        <i class="v-sun"></i>
+        <i class="v-hill"></i>
+        <i class="v-roof"></i>
+        <div class="v-wall">
+          <div class="v-wins"><i></i><i></i><i></i></div>
+          <i class="v-door"></i>
+        </div>
+        <i class="v-pillar l"></i><i class="v-pillar r"></i>
+        <i class="v-lantern l"></i><i class="v-lantern r"></i>
+      </div>
+      <p class="vcap">3D architectural scene · venue photograph to be added</p>
+    </div>
+    <div class="venue-text">
+      <span class="eyebrow venue-r">The Destination</span>
+      <h2 class="v-name venue-r" id="vName">Joglekar Cottage</h2>
+      <p class="v-city venue-r" id="vCity">Alibaug</p>
+      <p class="v-when venue-r"><span>Monday, 22 February 2027</span><span>12:23 PM</span></p>
+      <p class="v-addr venue-r">Jogalekar Cottage Alibaug, At Awas Taluka, Dist, near ZP Marathi School, near Someshwar Mandir, Pathak Ali, Alibag, Maharashtra 402208</p>
+      <a class="btn btn-dark mag venue-r" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jogalekar+Cottage+Alibaug,+At+Awas+Taluka,+near+ZP+Marathi+School,+near+Someshwar+Mandir,+Pathak+Ali,+Alibag,+Maharashtra+402208"><svg class="ic"><use href="#i-pin"/></svg>Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. FINALE ===================== -->
+<section class="finale" id="finale" aria-label="Closing">
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="fin-in">
+    <p class="fin-mr" id="finMr" lang="mr">शुभमंगल सावधान</p>
+    <p class="fin-quote fin-r">“Two hearts. One beautiful journey. Forever begins here.”</p>
+    <h2 class="fin-names fin-r" id="finNames">Harshad &amp; Ankita</h2>
+    <p class="fin-date fin-r">22 February 2027</p>
+    <p class="fin-note fin-r">Your presence is our greatest present.</p>
+    <div class="flour-wrap" aria-hidden="true"><i></i><b></b><i></i></div>
+  </div>
+</section>
+</main>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const html = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const lowPower = reduce || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
+if (reduce) html.classList.remove('pre');
+const rmQuery = matchMedia('(prefers-reduced-motion: reduce)');
+if (rmQuery.addEventListener) rmQuery.addEventListener('change', e => { if (e.matches) html.classList.remove('pre'); });
+
+/* Build Paithani borders */
+const PZ = '<i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i>' +
+  ['tl', 'tr', 'bl', 'br'].map(c => '<svg class="' + c + '" viewBox="0 0 20 20"><use href="#corner"/></svg>').join('');
+$$('.pz').forEach(p => { p.innerHTML = PZ; });
+
+/* Grapheme-safe text splitter (never splits Devanagari mid-grapheme) */
+const hasSeg = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function';
+function split(el, mode, free) {
+  if (!el) return [];
+  if (el.dataset.splitOrig === undefined) {
+    const raw = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return [];
+    el.dataset.splitOrig = raw;
+  }
+  const text = el.dataset.splitOrig;
+  if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
+  const deva = /[\u0900-\u097F]/.test(text);
+  const units = [];
+  el.textContent = '';
+  text.split(' ').filter(Boolean).forEach((w, i, arr) => {
+    const ws = document.createElement('span');
+    ws.className = 'w' + (free ? ' free' : ''); ws.setAttribute('aria-hidden', 'true');
+    const parts = (mode === 'chars' && !deva)
+      ? (hasSeg ? Array.from(new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(w), s => s.segment) : Array.from(w))
+      : [w];
+    parts.forEach(p => { const s = document.createElement('span'); s.className = 'c'; s.textContent = p; ws.appendChild(s); units.push(s); });
+    el.appendChild(ws);
+    if (i < arr.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+  return units;
+}
+const T = {
+  hH: split($('#nmH'), 'chars', true), hA: split($('#nmA'), 'chars', true), hMr: split($('#heroMr'), 'words'),
+  patTitle: split($('#patTitle'), 'words'), patEy: split($('#patEy'), 'chars'),
+  patLines: $$('.pat-line').map(e => split(e, 'chars')),
+  patNames: $$('.pat-name').map(e => split(e, 'chars', true)),
+  celTitle: split($('#celTitle'), 'chars'),
+  evTitles: $$('.ev-title').map(e => split(e, 'chars')),
+  evMr: $$('.ev-tag .mr').map(e => split(e, 'words')),
+  apLine: split($('#apLine'), 'words'), apH: split($('#apH'), 'chars', true), apA: split($('#apA'), 'chars', true),
+  vName: split($('#vName'), 'chars'), vCity: split($('#vCity'), 'chars'),
+  finMr: split($('#finMr'), 'words')
+};
+
+/* Accessible Calendar Disclosure */
+const ADDR = 'Jogalekar Cottage Alibaug, At Awas Taluka, Dist, near ZP Marathi School, near Someshwar Mandir, Pathak Ali, Alibag, Maharashtra 402208';
+const EV = {
+  engagement: { title: 'Harshad & Ankita — Engagement (सगाई)', date: '20270207', s: '110000', e: '140000', loc: 'Gold Finch', file: 'harshad-ankita-engagement.ics', desc: 'Join us for the Engagement ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
+  haldi: { title: 'Harshad & Ankita — Haldi (हल्दी)', date: '20270220', s: '180000', e: '210000', loc: 'Shree Sai Society Compound', file: 'harshad-ankita-haldi.ics', desc: 'Join us for the Haldi ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
+  wedding: { title: 'Harshad & Ankita — Wedding (विवाह)', date: '20270222', s: '122300', e: '160000', loc: ADDR, file: 'harshad-ankita-wedding.ics', desc: 'Wedding Ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul. Auspicious Muhurat: 12:23 PM.' }
+};
+const toastEl = $('#toast'); let toastT, toastRAF;
+function toast(msg) {
+  cancelAnimationFrame(toastRAF); clearTimeout(toastT);
+  toastEl.textContent = ''; toastEl.classList.remove('on');
+  toastRAF = requestAnimationFrame(() => {
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    toastT = setTimeout(() => toastEl.classList.remove('on'), 3800);
+  });
+}
+const esc = s => String(s).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
+function gcal(ev) {
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) +
+    '&dates=' + ev.date + 'T' + ev.s + '/' + ev.date + 'T' + ev.e + '&ctz=Asia%2FKolkata&details=' + encodeURIComponent(ev.desc) + '&location=' + encodeURIComponent(ev.loc);
+}
+function downloadICS(ev, key) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Harshad and Ankita Wedding//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:' + key + '-2027@harshad-ankita.wedding', 'DTSTAMP:' + stamp, 'DTSTART:' + ev.date + 'T' + ev.s, 'DTEND:' + ev.date + 'T' + ev.e,
+    'SUMMARY:' + esc(ev.title), 'LOCATION:' + esc(ev.loc), 'DESCRIPTION:' + esc(ev.desc), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  try {
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = ev.file; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('Calendar file downloaded — or choose Google Calendar');
+  } catch { toast('Could not create the file — please use Google Calendar'); }
+}
+function closeCals(except, returnFocus) {
+  $$('.cal').forEach(c => {
+    if (c === except) return;
+    const wasOpen = c.classList.contains('open'), trigger = $('button[aria-haspopup]', c);
+    c.classList.remove('open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (wasOpen && returnFocus && trigger) trigger.focus();
+  });
+}
+$$('.cal').forEach(c => {
+  const key = c.dataset.event, ev = EV[key], btn = $('button[aria-haspopup]', c), menu = $('.cal-menu', c);
+  const items = () => $$('[role="menuitem"]', menu);
+  $('.g', c).href = gcal(ev);
+  const openMenu = () => { closeCals(c, false); c.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); const l = items(); if (l[0]) requestAnimationFrame(() => l[0].focus()); };
+  btn.addEventListener('click', e => { e.stopPropagation(); c.classList.contains('open') ? closeCals(null, true) : openMenu(); });
+  menu.addEventListener('keydown', e => {
+    const l = items(), i = l.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+    else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+  });
+  $('.i', c).addEventListener('click', e => { e.stopPropagation(); downloadICS(ev, key); closeCals(null, true); });
+  $('.g', c).addEventListener('click', e => { e.stopPropagation(); closeCals(null, true); });
+});
+document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.cal')) closeCals(null, false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.cal.open')) closeCals(null, true); });
+
+/* Section visibility observer (pauses CSS & WebGL when offscreen) */
+const liveSections = new Set();
+const secIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    en.target.classList.toggle('in-view', en.isIntersecting);
+    en.isIntersecting ? liveSections.add(en.target.id) : liveSections.delete(en.target.id);
+  });
+}, { threshold: 0.01 });
+$$('main > section').forEach(s => secIO.observe(s));
+
+/* ------------------------------------------------------------------ */
+/* THREE.JS 3D SCULPTURAL ENGINE                                       */
+/* ------------------------------------------------------------------ */
+const glPointer = { x: 0, y: 0 };
+if (fine && !reduce) {
+  addEventListener('pointermove', e => {
+    glPointer.x = (e.clientX / innerWidth - 0.5) * 2;
+    glPointer.y = (e.clientY / innerHeight - 0.5) * 2;
+  }, { passive: true });
+}
+
+function makeRenderer(canvas, alpha, smooth) {
+  try {
+    const r = new THREE.WebGLRenderer({ canvas, antialias: smooth || !lowPower, alpha: alpha !== false, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.75));
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.18;
+    return r;
+  } catch { return null; }
+}
+
+function goldMat(color, metal, rough) {
+  return new THREE.MeshStandardMaterial({ color: color || 0xd4a857, metalness: metal ?? 0.9, roughness: rough ?? 0.24 });
+}
+
+function observeGL(canvas, renderFn) {
+  let on = false, raf = 0, last = performance.now(), t = 0;
+  function size() {
+    const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300;
+    renderFn.resize(w, h);
+    renderFn.draw(t, 0.016);
+  }
+  function loop(now) {
+    if (!on) return;
+    const dt = Math.min(Math.max((now - last) / 1000, 0.001), 0.05);
+    last = now; t += dt;
+    renderFn.draw(t, dt);
+    raf = requestAnimationFrame(loop);
+  }
+  function sync(inView) {
+    const should = inView && !document.hidden && !reduce;
+    if (should && !on) { on = true; last = performance.now(); raf = requestAnimationFrame(loop); }
+    else if (!should && on) { on = false; cancelAnimationFrame(raf); }
+  }
+  size();
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas);
+  else addEventListener('resize', size, { passive: true });
+  let inView = true;
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(inView); }, { threshold: 0.01 }).observe(canvas);
+  document.addEventListener('visibilitychange', () => sync(inView));
+}
+
+if (typeof THREE !== 'undefined') {
+  /* Procedural soft bokeh & warm studio glow textures (no external assets) */
+  function makeGlowTex(inner, outer) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, inner || 'rgba(255,235,190,1)');
+    g.addColorStop(0.32, outer || 'rgba(228,185,95,0.38)');
+    g.addColorStop(1, 'rgba(228,185,95,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const bokehTex = makeGlowTex('rgba(255,248,225,1)', 'rgba(232,190,104,0.45)');
+  const haloGoldTex = makeGlowTex('rgba(255,222,148,0.52)', 'rgba(196,154,84,0.12)');
+  const haloAmberTex = makeGlowTex('rgba(255,204,102,0.58)', 'rgba(218,132,28,0.14)');
+
+  function addHalo(scene, tex, size, z) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(size, size),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+    );
+    m.position.z = z ?? -1.2;
+    scene.add(m);
+    return m;
+  }
+
+  /* ---- 1. HERO 3D MANDALA & BRASS DIYAS ---- */
+  (function () {
+    const canvas = $('#heroGL');
+    const renderer = makeRenderer(canvas, true);
+    if (!renderer) { html.classList.add('no-gl'); return; }
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0.2, 8.6);
+
+    scene.add(new THREE.AmbientLight(0x521d2d, 0.9));
+    const key = new THREE.DirectionalLight(0xffe6b0, 2.2);
+    key.position.set(4, 6, 7); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xc49a54, 1.3);
+    rim.position.set(-5, -3, -4); scene.add(rim);
+
+    const mandala = new THREE.Group();
+    const gGold = goldMat(0xd6a955, 0.92, 0.22);
+    const gBright = goldMat(0xf0d696, 0.95, 0.16);
+    const gDeep = goldMat(0x8e6625, 0.85, 0.34);
+
+    [2.65, 2.15, 1.55, 0.92].forEach((rad, i) => {
+      const t = new THREE.Mesh(new THREE.TorusGeometry(rad, i === 0 ? 0.07 : 0.042, 18, 84), i % 2 ? gBright : gGold);
+      t.position.z = (3 - i) * 0.08 - 0.18;
+      mandala.add(t);
+    });
+
+    const petalShape = new THREE.Shape();
+    petalShape.moveTo(0, 0);
+    petalShape.quadraticCurveTo(0.26, 0.45, 0, 1.05);
+    petalShape.quadraticCurveTo(-0.26, 0.45, 0, 0);
+    const petalGeo = new THREE.ExtrudeGeometry(petalShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 3 });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const p = new THREE.Mesh(petalGeo, i % 2 ? gGold : gBright);
+      p.position.set(Math.cos(a) * 1.48, Math.sin(a) * 1.48, 0.05);
+      p.rotation.z = a - Math.PI / 2;
+      p.rotation.x = 0.22;
+      mandala.add(p);
+    }
+    const innerGeo = new THREE.ExtrudeGeometry(petalShape, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + 0.15;
+      const p = new THREE.Mesh(innerGeo, gDeep);
+      p.scale.setScalar(0.75);
+      p.position.set(Math.cos(a) * 0.85, Math.sin(a) * 0.85, 0.18);
+      p.rotation.z = a - Math.PI / 2;
+      p.rotation.x = 0.34;
+      mandala.add(p);
+    }
+    const beadGeo = new THREE.SphereGeometry(0.065, 14, 14);
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2;
+      const b = new THREE.Mesh(beadGeo, gBright);
+      b.position.set(Math.cos(a) * 2.42, Math.sin(a) * 2.42, 0.1);
+      mandala.add(b);
+    }
+    mandala.position.z = -1.1;
+    scene.add(mandala);
+
+    function makeDiya(x, sign) {
+      const grp = new THREE.Group();
+      const pts = [new THREE.Vector2(0, 0), new THREE.Vector2(0.32, 0.02), new THREE.Vector2(0.45, 0.14), new THREE.Vector2(0.62, 0.38), new THREE.Vector2(0.55, 0.42), new THREE.Vector2(0.16, 0.2)];
+      const bowl = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), gGold);
+      grp.add(bowl);
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0xffd26a });
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.48, 16), flameMat);
+      flame.position.set(sign * 0.04, 0.62, 0);
+      grp.add(flame);
+      const light = new THREE.PointLight(0xffb443, 2.6, 8);
+      light.position.set(0, 0.9, 0.4);
+      grp.add(light);
+      grp.position.set(x, -2.15, 2.1);
+      grp.rotation.x = 0.24;
+      scene.add(grp);
+      return { flame, light, phase: sign > 0 ? 1.8 : 0 };
+    }
+    const diyaL = makeDiya(-2.85, -1), diyaR = makeDiya(2.85, 1);
+
+    const dCount = lowPower ? 70 : 160;
+    const dPos = new Float32Array(dCount * 3);
+    for (let i = 0; i < dCount; i++) {
+      dPos[i * 3] = (Math.random() - 0.5) * 11;
+      dPos[i * 3 + 1] = (Math.random() - 0.5) * 7.5;
+      dPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+    }
+    const dGeo = new THREE.BufferGeometry();
+    dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+    const dustPts = new THREE.Points(dGeo, new THREE.PointsMaterial({ map: bokehTex, color: 0xffe4a1, size: 0.14, transparent: true, opacity: 0.78, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(dustPts);
+
+    observeGL(canvas, {
+      resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); },
+      draw(t) {
+        const sc = 1 + Math.sin(t * 0.45) * 0.022;
+        mandala.rotation.z = t * 0.065 + Math.sin(t * 0.25) * 0.08;
+        mandala.rotation.y = glPointer.x * 0.16 + Math.sin(t * 0.32) * 0.06;
+        mandala.rotation.x = -glPointer.y * 0.12 + Math.cos(t * 0.27) * 0.04;
+        mandala.scale.setScalar(sc);
+        [diyaL, diyaR].forEach(d => {
+          const fl = 0.85 + Math.sin(t * 11 + d.phase) * 0.14 + Math.sin(t * 23 + d.phase) * 0.08;
+          d.flame.scale.set(0.95 + Math.sin(t * 13 + d.phase) * 0.08, fl, 1);
+          d.flame.rotation.z = Math.sin(t * 7 + d.phase) * 0.1;
+          d.light.intensity = 2.1 + fl * 1.15;
+        });
+        dustPts.rotation.y = t * 0.025;
+        dustPts.position.y = Math.sin(t * 0.2) * 0.25;
+        renderer.render(scene, camera);
+      }
+    });
+  })();
+
+  /* ================= Shared studio helpers for the sculptures ================= */
+  const C = hex => new THREE.Color(hex).convertSRGBToLinear();
+  const TAU = Math.PI * 2;
+  const rand = seed => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  /* Painted "photo studio" (softboxes on a warm room) so metal has something to reflect */
+  function studioEnv(renderer) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#fff4dc'); g.addColorStop(.42, '#d6bd9c'); g.addColorStop(.54, '#8a6a52'); g.addColorStop(.75, '#a98a6c'); g.addColorStop(1, '#c4a684');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+    x.filter = 'blur(5px)';
+    x.fillStyle = '#ffffff'; [[40, 45, 70, 62], [215, 30, 46, 92], [350, 50, 90, 46]].forEach(b => x.fillRect(b[0], b[1], b[2], b[3]));
+    x.fillStyle = '#1d0f0c'; [[140, 60, 34, 90], [290, 50, 26, 100], [470, 70, 26, 80]].forEach(b => x.fillRect(b[0], b[1], b[2], b[3]));
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping; tex.encoding = THREE.sRGBEncoding;
+    const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromEquirectangular(tex);
+    pm.dispose(); tex.dispose();
+    return rt.texture;
+  }
+
+  /* One stage = renderer + camera + lights + a group that sways gently.
+     Lights ride with the group, so shadows are rendered once and then reused (cheap). */
+  function makeStage(canvas, o) {
+    if (!canvas) return null;
+    const renderer = makeRenderer(canvas, true, true);
+    if (!renderer) { html.classList.add('no-gl'); return null; }
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMappingExposure = o.exposure || 1;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    const scene = new THREE.Scene();
+    scene.environment = studioEnv(renderer);
+    const camera = new THREE.PerspectiveCamera(o.fov || 30, 1, 0.1, 60);
+    camera.position.set(o.cam[0], o.cam[1], o.cam[2]);
+    camera.lookAt(0, o.lookY || 0, 0);
+    const root = new THREE.Group(); scene.add(root);
+    const key = new THREE.DirectionalLight(0xfff0d8, o.key || 1.6);
+    key.position.set(3.2, 6, 5); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0008; key.shadow.normalBias = 0.02;
+    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 });
+    root.add(key, key.target);
+    return { renderer, scene, camera, root,
+      run(update) {
+        root.traverse(m => { if (m.isMesh && !m.userData.noShadow) { m.castShadow = true; m.receiveShadow = m.material !== petalMat; } });
+        renderer.shadowMap.needsUpdate = true;
+        observeGL(canvas, {
+          resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); },
+          draw(t) { update(t); renderer.render(scene, camera); }
+        });
+      } };
+  }
+  const std = (hex, rough, metal, extra) => new THREE.MeshStandardMaterial(Object.assign({ color: C(hex), roughness: rough, metalness: metal || 0 }, extra || {}));
+  const lathe = (pts, seg, mat) => new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p => new THREE.Vector2(p[0], p[1]))).getPoints(64), seg || 64), mat);
+
+  /* Soft contact shadow painted under an object */
+  function groundShadow(root, y, size, alpha) {
+    const t = makeGlowTex('rgba(50,16,20,' + alpha + ')', 'rgba(50,16,20,' + alpha * .55 + ')');
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t, color: 0x2a0d12, transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = y; m.userData.noShadow = true; m.renderOrder = -1; root.add(m);
+  }
+
+  /* Marigold (genda): a dome of ruffled petals, tight in the middle and open at the rim */
+  const petalGeo = (function () {
+    const g = new THREE.PlaneGeometry(1, 1, 8, 5), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i) * 2, v = p.getY(i) + .5;
+      const w = .16 + .44 * Math.sin(Math.min(1, v * 1.05) * Math.PI * .56);
+      const ruffle = v * v;
+      p.setXYZ(i, u * w, v - ruffle * .13 * u * u + ruffle * .05 * Math.cos(u * 9), .22 * v * v - .18 * u * u * v + ruffle * .07 * Math.sin(u * 8));
+    }
+    /* deep at the base, bright at the ruffled tip */
+    const vc = []; for (let i = 0; i < p.count; i++) { const v = 1 - Math.floor(i / 9) / 5, k = .3 + .7 * v * v; vc.push(k, k * (.8 + .2 * v), k); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(vc, 3));
+    g.computeVertexNormals(); return g;
+  })();
+  const petalMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .62, metalness: 0, side: THREE.DoubleSide, envMapIntensity: .42, emissive: C(0xd06a00), emissiveIntensity: .1, toneMapped: false, vertexColors: true });
+  function marigold(radius, inner, outer, n, seed) {
+    const R = rand(seed || 7), m = new THREE.InstancedMesh(petalGeo, petalMat, n), d = new THREE.Object3D();
+    d.rotation.order = 'YXZ';
+    const a = C(inner), b = C(outer), col = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      const f = Math.sqrt((i + .5) / n), ang = i * 2.39996 + (R() - .5) * .3;
+      const lean = -.55 + f * 2.15 + (R() - .5) * .16;     /* folds inward at the heart, flat at the rim */
+      const r = f * .34 * radius;
+      d.position.set(Math.sin(ang) * r, (1 - f * f) * .26 * radius, Math.cos(ang) * r);
+      d.rotation.set(lean, ang, (R() - .5) * .35);
+      const s = radius * (.4 + .3 * f) * (.92 + R() * .16);
+      d.scale.set(s * 1.12, s, s); d.updateMatrix(); m.setMatrixAt(i, d.matrix);
+      col.copy(a).lerp(b, Math.min(1, f * .75 + R() * .3)).multiplyScalar(.56 + R() * .2); m.setColorAt(i, col);
+    }
+    return m;
+  }
+  /* Curved leaf */
+  function leafGeo(len, wid, bend) {
+    const g = new THREE.PlaneGeometry(1, 1, 6, 14), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i) * 2, v = p.getY(i) + .5, w = wid * Math.pow(Math.sin(Math.PI * Math.pow(v * .97 + .015, .72)), .85);
+      p.setXYZ(i, u * w * .5, v * len, -bend * v * v * len + Math.abs(u) * w * .16);
+    }
+    g.computeVertexNormals(); return g;
+  }
+
+  /* ---- PATRIKA: Mangal Kalash ---- */
+  (function () {
+    const S = makeStage($('#glKalash'), { fov: 27, cam: [0, 1.25, 8.3], lookY: 0, exposure: 1.02, key: 1.5 });
+    if (!S) return;
+    const g = new THREE.Group(); S.root.add(g);
+    const brass = std(0xe0ab4c, .24, 1), dark = std(0xa8742a, .34, 1), red = std(0xb3202a, .6);
+    g.add(lathe([[0, -1.5], [.5, -1.5], [.54, -1.44], [.4, -1.34], [.42, -1.28], [.8, -1.08], [1.08, -.66], [1.1, -.3], [.92, .06], [.62, .28], [.5, .38], [.5, .5], [.62, .62], [.76, .68], [.77, .72], [.7, .73], [.5, .66]], 80, brass));
+    [[1.115, -.5, .026], [1.06, -.16, .022], [.53, -1.46, .03]].forEach(b => { const t = new THREE.Mesh(new THREE.TorusGeometry(b[0], b[2], 12, 90), dark); t.rotation.x = Math.PI / 2; t.position.y = b[1]; g.add(t); });
+    /* sacred red thread round the neck */
+    [.4, .445, .49].forEach(y => { const t = new THREE.Mesh(new THREE.TorusGeometry(.515, .03, 10, 60), red); t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t); });
+    /* kumkum + pearl dots round the belly */
+    const dotG = new THREE.SphereGeometry(.05, 14, 10), pearl = std(0xfff3dc, .3);
+    for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, m = new THREE.Mesh(dotG, i % 2 ? pearl : red); m.position.set(Math.sin(a) * 1.115, -.33, Math.cos(a) * 1.115); m.scale.setScalar(i % 2 ? .7 : 1.15); g.add(m); }
+    /* mango leaves */
+    const lg = leafGeo(1.12, .5, -.42), leafA = std(0x74b04a, .45, 0, { side: THREE.DoubleSide, envMapIntensity: .7 }), leafB = std(0x63a042, .5, 0, { side: THREE.DoubleSide, envMapIntensity: .7 });
+    for (let i = 0; i < 9; i++) {
+      const a = (i + .5) / 9 * TAU + (i < 4 ? .08 : -.08), piv = new THREE.Group(), l = new THREE.Mesh(lg, i % 2 ? leafA : leafB);
+      l.rotation.x = .34 + (i % 2) * .2; l.position.z = .46; l.scale.setScalar(i % 2 ? 1 : .9); piv.add(l); piv.rotation.y = a; piv.position.y = .62; g.add(piv);
+    }
+    /* coconut (shriphal) */
+    const coco = lathe([[0, -.55], [.3, -.48], [.5, -.2], [.52, .08], [.4, .4], [.2, .66], [.09, .86], [0, .94]], 60, std(0x8a5529, .85));
+    const cp = coco.geometry.attributes.position;
+    for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), z = cp.getZ(i), a = Math.atan2(z, x), k = 1 + .022 * Math.sin(a * 23) + .014 * Math.sin(a * 41 + cp.getY(i) * 5); cp.setX(i, x * k); cp.setZ(i, z * k); }
+    coco.geometry.computeVertexNormals(); coco.position.y = 1.02; g.add(coco);
+    const tl = new THREE.Mesh(new THREE.SphereGeometry(.075, 18, 14), red); tl.scale.set(1, 1.5, .4); tl.position.set(0, 1.13, .515); g.add(tl);
+    /* marigolds tucked at the front of the rim */
+    [[0, .3], [-.55, .24], [.55, .24]].forEach((f, i) => { const m = marigold(f[1] * 1.15, i ? 0xf06a00 : 0xffa800, i ? 0xf58a12 : 0xffc61a, 80, 11 + i); m.position.set(Math.sin(f[0]) * .72, .66, Math.cos(f[0]) * .72); m.rotation.set(1.0, f[0], 0, 'YXZ'); g.add(m); });
+    groundShadow(S.root, -1.52, 2.5, .55);
+    S.root.position.y = -.12;
+    S.run(t => { S.root.rotation.y = Math.sin(t * .5) * .4 + glPointer.x * .18; });
+  })();
+
+  /* ---- ENGAGEMENT: two interlocked rings, plain band + diamond solitaire ---- */
+  (function () {
+    const S = makeStage($('#glRings'), { fov: 30, cam: [0, .5, 7.8], lookY: .1, exposure: 1.05, key: 1.3 });
+    if (!S) return;
+    const gold = std(0xf0bd5e, .13, 1, { envMapIntensity: 1.15 }), rose = std(0xeeb092, .13, 1, { envMapIntensity: 1.15 }), white = std(0xf3f1ec, .1, 1, { envMapIntensity: 1.3 });
+    const band = (R, w, th, mat) => { const pts = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * TAU, c = Math.cos(a), s = Math.sin(a); pts.push(new THREE.Vector2(R + Math.sign(c) * Math.pow(Math.abs(c), .75) * th, Math.sign(s) * Math.pow(Math.abs(s), .55) * w)); } const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 140), mat); m.rotation.x = Math.PI / 2; return m; };
+    const pair = new THREE.Group(); S.root.add(pair);
+
+    const his = new THREE.Group(); his.add(band(1.12, .2, .085, gold));
+    [-.13, .13].forEach(z => { const l = new THREE.Mesh(new THREE.TorusGeometry(1.2, .016, 10, 140), std(0xb9812f, .25, 1)); l.position.z = z; his.add(l); });
+    his.position.set(-.62, -.22, 0); his.rotation.set(.12, .5, 0); pair.add(his);
+
+    const hers = new THREE.Group(); hers.add(band(1, .115, .075, rose));
+    /* round brilliant diamond: table, crown, girdle, pavilion */
+    const facets = new THREE.BufferGeometry(), v = [], cols = [], R2 = rand(21), n = 16;
+    const ringPt = (r, y, i, off) => { const a = (i + (off || 0)) / n * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r]; };
+    const tri = (a, b, c) => { const k = .42 + R2() * .7; v.push(...a, ...b, ...c); for (let q = 0; q < 3; q++) cols.push(k * .97, k, Math.min(1.2, k * 1.05)); };
+    for (let i = 0; i < n; i++) {
+      const T0 = ringPt(.2, .15, i, .5), T1 = ringPt(.2, .15, i + 1, .5), M0 = ringPt(.3, .085, i), M1 = ringPt(.3, .085, i + 1), G0 = ringPt(.37, 0, i, .5), G1 = ringPt(.37, 0, i + 1, .5), L0 = ringPt(.37, -.025, i, .5), L1 = ringPt(.37, -.025, i + 1, .5), P1 = ringPt(.2, -.17, i + 1), P0 = ringPt(.2, -.17, i), K = [0, -.33, 0];
+      tri([0, .15, 0], T1, T0); tri(T0, T1, M1); tri(M0, T0, M1); tri(M1, G1, G0); tri(M0, M1, G0);
+      tri(G0, G1, L1); tri(G0, L1, L0); tri(L0, L1, P1); tri(P0, L0, P1); tri(P0, P1, K);
+    }
+    facets.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); facets.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); facets.computeVertexNormals();
+    const gem = new THREE.Mesh(facets, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide, metalness: .85, roughness: .04, envMapIntensity: 1.7, emissive: C(0xbfd8ff), emissiveIntensity: .05 }));
+    const head = new THREE.Group(); gem.scale.setScalar(1.18); head.add(gem);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a) * .08, -.42, Math.sin(a) * .08), new THREE.Vector3(Math.cos(a) * .36, -.3, Math.sin(a) * .36), new THREE.Vector3(Math.cos(a) * .415, .07, Math.sin(a) * .415)); head.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 14, .026, 8), white)); const tip = new THREE.Mesh(new THREE.SphereGeometry(.042, 12, 10), white); tip.position.copy(curve.v2); head.add(tip); }
+    const col = new THREE.Mesh(new THREE.TorusGeometry(.235, .022, 10, 40), white); col.rotation.x = Math.PI / 2; col.position.y = -.24; head.add(col);
+    head.position.y = 1.48; hers.add(head);
+    /* small diamonds running down the shoulders */
+    const pv = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.062, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, metalness: .8, roughness: .05, envMapIntensity: 1.8, emissive: C(0xcfe0ff), emissiveIntensity: .2 }), 16), dd = new THREE.Object3D();
+    for (let i = 0; i < 16; i++) { const a = (i < 8 ? 1 : -1) * (.24 + (i % 8) * .118); dd.position.set(Math.sin(a) * 1.085, Math.cos(a) * 1.085, 0); dd.rotation.set(i, i * 2, 0); dd.updateMatrix(); pv.setMatrixAt(i, dd.matrix); }
+    hers.add(pv);
+    hers.position.set(.6, -.3, .1); hers.rotation.set(.62, -.42, -.2); pair.add(hers);
+
+    /* twinkles */
+    const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d'); sx.translate(64, 64);
+    [0, Math.PI / 2].forEach(r => { sx.save(); sx.rotate(r); const lg = sx.createLinearGradient(-62, 0, 62, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, '#fff'); lg.addColorStop(1, 'rgba(255,255,255,0)'); sx.fillStyle = lg; sx.beginPath(); sx.moveTo(-62, 0); sx.lineTo(0, -4); sx.lineTo(62, 0); sx.lineTo(0, 4); sx.fill(); sx.restore(); });
+    const starT = new THREE.CanvasTexture(sc), stars = [[.12, .1, .3], [-.24, .06, .22], [.02, .16, -.1]].map(p => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starT, transparent: true, depthWrite: false, depthTest: false })); s.position.set(p[0], p[1], p[2]); head.add(s); return s; });
+    groundShadow(S.root, -1.55, 2.9, .4);
+    S.run(t => {
+      S.root.rotation.y = Math.sin(t * .45) * .42 + glPointer.x * .2;
+      pair.rotation.x = Math.sin(t * .37) * .06 - glPointer.y * .08;
+      pair.position.y = Math.sin(t * .8) * .05;
+      stars.forEach((s, i) => { const k = Math.pow(Math.max(0, Math.sin(t * 1.5 + i * 2.1)), 6); s.scale.setScalar(.05 + k * .8); s.material.opacity = k; });
+    });
+  })();
+
+  /* ---- HALDI: brass bowl of turmeric with fresh marigolds ---- */
+  (function () {
+    const S = makeStage($('#glMarigold'), { fov: 30, cam: [0, 4.6, 7.6], lookY: -.05, exposure: 1.0, key: 1.7 });
+    if (!S) return;
+    const g = new THREE.Group(); S.root.add(g);
+    const brass = std(0xdca345, .24, 1), dark = std(0x9f6a22, .35, 1);
+    /* thali */
+    g.add(lathe([[0, -.66], [1.5, -.66], [1.85, -.64], [2.0, -.5], [2.08, -.42], [2.12, -.45], [2.02, -.62], [1.86, -.72], [0, -.74]], 100, brass));
+    [1.72, 1.2].forEach(r => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .02, 8, 100), dark); t.rotation.x = Math.PI / 2; t.position.y = -.645; g.add(t); });
+    /* bowl */
+    const bowl = new THREE.Group(); bowl.position.set(0, 0, -.42); g.add(bowl);
+    bowl.add(lathe([[0, -.62], [.42, -.62], [.45, -.56], [.38, -.5], [.72, -.34], [1.0, .02], [1.07, .34], [1.13, .4], [1.1, .44], [1.02, .4], [.97, .28]], 90, brass));
+    const bead = new THREE.SphereGeometry(.045, 12, 8); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, b = new THREE.Mesh(bead, dark); b.position.set(Math.cos(a) * 1.075, .22, Math.sin(a) * 1.075); bowl.add(b); }
+    /* turmeric paste with a finger swirl */
+    const pg = new THREE.PlaneGeometry(2.04, 2.04, 90, 90); pg.rotateX(-Math.PI / 2); const pp = pg.attributes.position;
+    for (let i = 0; i < pp.count; i++) {
+      const x = pp.getX(i) / 1.02, z = pp.getZ(i) / 1.02, m = Math.max(Math.abs(x), Math.abs(z)), l = Math.hypot(x, z) || 1, r = m, a = Math.atan2(z, x);
+      const h = .27 + .3 * Math.pow(1 - r, 1.3) + .05 * Math.sin(r * 19 - a) * Math.sin(Math.PI * Math.min(1, r * 1.05));
+      pp.setXYZ(i, x / l * m * 1.0, h, z / l * m * 1.0);
+    }
+    pg.computeVertexNormals(); bowl.add(new THREE.Mesh(pg, std(0xeb9a00, .6, 0, { envMapIntensity: .4, toneMapped: false })));
+    /* flowers */
+    [[-1.0, -.2, .82, .74, 0xffa800, 0xffc61a, 230, .42, -.25], [.22, -.22, 1.12, .64, 0xf06400, 0xff8c0a, 200, .5, .05], [1.22, -.24, .56, .58, 0xffa800, 0xffc61a, 180, .42, .4], [.36, .5, -.3, .42, 0xffb400, 0xffcf30, 130, .28, .2]].forEach((f, i) => {
+      const m = marigold(f[3], f[4], f[5], f[6], 31 + i); m.position.set(f[0], f[1], f[2]); m.rotation.set(f[7], 0, -f[8]); g.add(m);
+    });
+    /* leaves */
+    const lg = leafGeo(.95, .42, .18), lm = std(0x4d8a34, .5, 0, { side: THREE.DoubleSide, envMapIntensity: .6 });
+    [[-1.45, 1.0, -1.9], [-.35, 1.55, -.55], [.95, 1.35, .7], [1.6, .3, 1.75], [-1.55, .35, -1.35]].forEach(p => { const piv = new THREE.Group(), l = new THREE.Mesh(lg, lm); l.rotation.x = 1.38; piv.add(l); piv.position.set(p[0] * .82, -.5, p[1] * .82); piv.rotation.y = p[2]; g.add(piv); });
+    /* loose petals floating up */
+    const R = rand(5), N = lowPower ? 10 : 18, fl = new THREE.InstancedMesh(petalGeo, petalMat, N), d = new THREE.Object3D(), P = [];
+    for (let i = 0; i < N; i++) { P.push({ a: R() * TAU, r: .5 + R() * 1.6, h: R(), s: .13 + R() * .1, w: R() * 6 }); fl.setColorAt(i, C(i % 3 ? 0xffb81c : 0xf98a12).multiplyScalar(.7)); }
+    fl.userData.noShadow = true; fl.frustumCulled = false; g.add(fl);
+    groundShadow(S.root, -.78, 4.7, .5);
+    S.run(t => {
+      S.root.rotation.y = Math.sin(t * .4) * .34 + glPointer.x * .16;
+      S.root.position.y = Math.sin(t * .7) * .035;
+      P.forEach((p, i) => { const k = (p.h + t * .045) % 1, a = p.a + t * .16; d.position.set(Math.cos(a) * p.r, .3 + k * 2.1, Math.sin(a) * p.r); d.rotation.set(t * .7 + p.w, t * .5 + p.w * 2, p.w); d.scale.setScalar(p.s * Math.sin(Math.PI * k)); d.updateMatrix(); fl.setMatrixAt(i, d.matrix); });
+      fl.instanceMatrix.needsUpdate = true;
+    });
+  })();
+
+  /* ---- WEDDING: white mandap with drapes, garlands and the sacred fire ---- */
+  (function () {
+    const S = makeStage($('#glMandap'), { fov: 31.5, cam: [0, 1.6, 10.3], lookY: .02, exposure: .92, key: 1.45 });
+    if (!S) return;
+    S.scene.add(new THREE.AmbientLight(0xfff4ea, .45));
+    const halo = addHalo(S.scene, haloGoldTex, 6.2, -3); halo.position.y = .1;
+    const g = new THREE.Group(); S.root.add(g);
+    const marble = std(0xfffaf2, .42, 0, { envMapIntensity: .6 }), cloth = std(0xfffdf8, .85, 0, { side: THREE.DoubleSide, envMapIntensity: .6 }), gold = std(0xe2b052, .25, 1);
+    const box = (w, h, d, y, m, x, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x || 0, y, z || 0); g.add(b); return b; };
+    /* stepped platform */
+    box(3.9, .13, 3.1, -1.72, marble); box(3.55, .13, 2.75, -1.59, marble); box(3.58, .03, 2.78, -1.6, gold); box(1.5, .012, 2.7, -1.522, std(0x7d1022, .95, 0, { envMapIntensity: .4 }), 0, .02);
+    box(1.5, .1, .3, -1.735, marble, 0, 1.68);
+    /* four fluted pillars */
+    const X = 1.42, Z = 1.02, B = -1.52, H = 2.3, fl = new THREE.CylinderGeometry(.105, .125, H, 48, 1), fp = fl.attributes.position;
+    for (let i = 0; i < fp.count; i++) { const x = fp.getX(i), z = fp.getZ(i), k = 1 + .07 * Math.cos(Math.atan2(z, x) * 12); fp.setX(i, x * k); fp.setZ(i, z * k); }
+    fl.computeVertexNormals();
+    const corners = [[-X, Z], [X, Z], [-X, -Z], [X, -Z]];
+    corners.forEach(c => {
+      const p = new THREE.Mesh(fl, marble); p.position.set(c[0], B + H / 2, c[1]); g.add(p);
+      box(.36, .14, .36, B + .07, marble, c[0], c[1]); box(.34, .1, .34, B + H - .04, marble, c[0], c[1]);
+      [B + .17, B + H - .12].forEach(y => { const t = new THREE.Mesh(new THREE.TorusGeometry(.145, .03, 10, 36), gold); t.rotation.x = Math.PI / 2; t.position.set(c[0], y, c[1]); g.add(t); });
+    });
+    /* canopy: beam, gold trim, domed roof and finials */
+    const top = B + H; box(3.3, .2, 2.5, top + .1, marble); box(3.4, .05, 2.6, top + .22, gold); box(3.36, .02, 2.56, top + .25, marble); box(3.32, .03, 2.52, top + .01, gold);
+    const dome = lathe([[1.16, 0], [1.22, .1], [1.16, .3], [.92, .56], [.56, .78], [.24, .94], [.1, 1.04]], 96, marble), dp = dome.geometry.attributes.position;
+    for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), z = dp.getZ(i), k = 1 + .028 * Math.cos(Math.atan2(z, x) * 16); dp.setX(i, x * k); dp.setZ(i, z * k); }
+    dome.geometry.computeVertexNormals(); dome.position.y = top + .24; g.add(dome);
+    const dr = new THREE.Mesh(new THREE.TorusGeometry(1.2, .035, 10, 90), gold); dr.rotation.x = Math.PI / 2; dr.position.y = top + .27; g.add(dr);
+    const fin = (x, y, z, s) => { const f = lathe([[0, 0], [.14, .02], [.08, .08], [.13, .18], [.1, .27], [.03, .33], [.05, .39], [.015, .47], [0, .6]], 28, gold); f.position.set(x, y, z); f.scale.setScalar(s); g.add(f); };
+    fin(0, top + 1.25, 0, 1);
+    corners.forEach(c => { const m = lathe([[.2, 0], [.22, .05], [.16, .17], [.06, .27], [0, .31]], 36, marble); m.position.set(c[0] * .98, top + .24, c[1] * .98); g.add(m); fin(c[0] * .98, top + .52, c[1] * .98, .42); });
+    /* back curtain */
+    const drape = (w, h, folds, amp, shape) => { const geo = new THREE.PlaneGeometry(1, 1, 90, 28), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) + .5, v = .5 - p.getY(i), q = shape(u, v); p.setXYZ(i, q[0] * w, -q[1] * h, amp * Math.sin(u * folds * TAU) * (.5 + .5 * v) + (q[2] || 0)); } geo.computeVertexNormals(); return new THREE.Mesh(geo, cloth); };
+    const back = drape(2.7, H - .04, 13, .045, (u, v) => [u - .5, v]); back.position.set(0, top, -Z); g.add(back);
+    /* front curtains, gathered and tied to each pillar */
+    [-1, 1].forEach(s => {
+      const c = drape(1, H - .05, 6, .04, (u, v) => { const tie = v < .56 ? Math.pow(v / .56, 1.7) : 1 - Math.pow((v - .56) / .44, .8) * .32; return [s * (u * (1.02 - .84 * tie)), v]; });
+      c.position.set(-s * (X - .04), top, Z + .04); g.add(c);
+      const tie = new THREE.Mesh(new THREE.TorusGeometry(.12, .03, 10, 30), gold); tie.rotation.x = Math.PI / 2; tie.scale.set(1.15, .8, 1); tie.position.set(-s * (X - .12), top - .56 * H, Z + .04); g.add(tie);
+    });
+    /* swagged valance on the front and both sides */
+    const swag = (w, n) => drape(w, 1, 0, 0, (u, v) => { const k = u * n % 1, s = Math.sin(Math.PI * k); return [u - .5, v * (.1 + .3 * s), .07 * s * Math.sin(v * 15) * (1 - v * .4) + .05 * s]; });
+    const s1 = swag(2.95, 4); s1.position.set(0, top + .02, Z + .2); g.add(s1);
+    [-1, 1].forEach(s => { const q = swag(2.1, 3); q.rotation.y = s * Math.PI / 2; q.position.set(s * (X + .2), top + .02, 0); g.add(q); });
+    /* flowers: white roses with marigold accents */
+    const F = [], R = rand(9), W = 0, M = 1, K = 2;
+    const put = (x, y, z, s, c) => F.push([x, y, z, s, c]);
+    for (let k = 0; k <= 4; k++) { const x = -1.475 + k * .7375; for (let i = 0; i < 9; i++) put(x + (R() - .5) * .22, top + .02 + (R() - .5) * .16, Z + .27 + R() * .06, .055 + R() * .03, R() < .3 ? M : R() < .3 ? K : W); for (let i = 0; i < (k % 4 ? 6 : 0); i++) put(x, top - .12 - i * .075, Z + .28, .036, i % 3 === 2 ? M : W); }
+    corners.forEach((c, ci) => { for (let i = 0; i < 40; i++) { const a = i * 2.4, front = ci < 2; put(c[0] + Math.cos(a) * .17, B + .2 + R() * (front ? .3 : .2), c[1] + Math.sin(a) * .17, .05 + R() * .035, R() < .28 ? M : R() < .3 ? K : W); } for (let i = 0; i < 26; i++) { const a = i * 2.4; put(c[0] + Math.cos(a) * .15, top - .28 + R() * .2, c[1] + Math.sin(a) * .15, .05 + R() * .03, R() < .3 ? M : W); } });
+    for (let i = 0; i < 64; i++) { const a = i / 64 * TAU; put(Math.cos(a) * 1.23, top + .33, Math.sin(a) * 1.23, .045, i % 4 ? W : M); }
+    const fg = new THREE.IcosahedronGeometry(1, 1), fi = new THREE.InstancedMesh(fg, std(0xffffff, .75, 0, { flatShading: true, envMapIntensity: .5 }), F.length), d = new THREE.Object3D(), cs = [C(0xfffdf6), C(0xffb020), C(0xf7c9cd)];
+    F.forEach((f, i) => { d.position.set(f[0], f[1], f[2]); d.scale.setScalar(f[3]); d.rotation.set(i, i * 1.7, 0); d.updateMatrix(); fi.setMatrixAt(i, d.matrix); fi.setColorAt(i, cs[f[4]]); }); g.add(fi);
+    /* two seats and the havan kund */
+    [-.55, .55].forEach(x => { box(.62, .16, .5, B + .08, gold, x, -.42); const c = box(.58, .1, .46, B + .2, std(0x8e1a2c, .8, 0, { envMapIntensity: .5 }), x, -.42); c.castShadow = true; const b = lathe([[0, 0], [.27, 0], [.29, .3], [.2, .5], [0, .58]], 30, std(0x8e1a2c, .8, 0, { envMapIntensity: .5 })); b.scale.z = .22; b.position.set(x, B + .2, -.66); g.add(b); });
+    const brick = std(0x9c4a2a, .8); box(.62, .1, .62, B + .05, brick, 0, .42); box(.5, .1, .5, B + .15, gold, 0, .42); box(.38, .04, .38, B + .2, std(0x2a120c, 1), 0, .42);
+    const fire = new THREE.Group(); fire.position.set(0, B + .2, .42); g.add(fire);
+    const flame = (r, h, c, x, z, o) => { const f = lathe([[0, 0], [r * .8, h * .1], [r, h * .28], [r * .6, h * .6], [r * .2, h * .85], [0, h]], 20, new THREE.MeshBasicMaterial({ color: C(c), transparent: true, opacity: o, toneMapped: false, depthWrite: false })); f.position.set(x, 0, z); f.userData.noShadow = true; fire.add(f); return f; };
+    const flames = [flame(.15, .5, 0xff7a12, 0, 0, .8), flame(.09, .34, 0xff9a22, -.09, .04, .8), flame(.09, .3, 0xff9a22, .1, .03, .8), flame(.085, .32, 0xffe07a, 0, .05, .95)];
+    const fl2 = new THREE.PointLight(0xff9a3c, 1.6, 3.4, 2); fl2.position.set(0, .45, .15); fire.add(fl2);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloAmberTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(1.3); gl.position.set(0, .25, .1); fire.add(gl);
+    groundShadow(S.root, -1.8, 4.8, .7);
+    S.run(t => {
+      S.root.rotation.y = Math.sin(t * .36) * .42 + glPointer.x * .16;
+      S.root.rotation.x = -glPointer.y * .03;
+      flames.forEach((f, i) => { f.scale.set(1 + Math.sin(t * 9 + i * 2) * .1, .9 + Math.sin(t * 12 + i * 1.7) * .13 + Math.sin(t * 21 + i) * .06, 1); f.rotation.z = Math.sin(t * 6 + i * 2.3) * .08; });
+      fl2.intensity = 1.5 + Math.sin(t * 11) * .22 + Math.sin(t * 19) * .12;
+      halo.scale.setScalar(1 + Math.sin(t * .75) * .04);
+    });
+  })();
+} else {
+  html.classList.add('no-gl');
+}
+
+/* ------------------------------------------------------------------ */
+/* Canvas petals (Haldi + Finale with gusts & brief mandala gathering) */
+/* ------------------------------------------------------------------ */
+function petals(canvas, o) {
+  if (reduce || !canvas) return null;
+  const ctx = canvas.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const P = [], N = Math.round(o.count * (lowPower ? .6 : 1)), rnd = (a, b) => a + Math.random() * (b - a);
+  const ctrl = { gather: 0 };
+  let W = 0, H = 0, raf = 0, last = 0, on = false, inView = false, t = 0;
+  const reset = (p, init) => {
+    const d = rnd(0.35, 1);
+    p.d = d; p.x = Math.random() * (W || 800); p.y = init ? Math.random() * (H || 600) : -25;
+    p.s = o.size[0] + (o.size[1] - o.size[0]) * d; p.v = o.speed[0] + (o.speed[1] - o.speed[0]) * (0.45 + 0.55 * d);
+    p.ph = rnd(0, 6.28); p.fr = rnd(.45, 1.35); p.am = rnd(10, 32) * d; p.r = rnd(0, 6.28); p.vr = rnd(-.9, .9);
+    p.c = o.colors[Math.random() * o.colors.length | 0]; p.tl = rnd(0, 6.28); p.alpha = 0.4 + 0.55 * d; p.ang = rnd(0, 6.28);
+  };
+  const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const loop = now => {
+    if (!on) return;
+    const dt = Math.min(Math.max((now - last) / 16.667, 0.01), 2.5); last = now; t += dt * 0.0167;
+    ctx.clearRect(0, 0, W, H);
+    const wind = Math.sin(t * 0.42) * 0.55 + Math.sin(t * 1.13 + 1.4) * 0.25;
+    const g = ctrl.gather, cx = W * 0.5, cy = H * 0.48, rr = Math.min(W, H) * 0.29;
+    P.forEach(p => {
+      if (g > 0.02 && o.finaleShape) {
+        const a = p.ang + t * 0.22;
+        p.x += (cx + Math.cos(a) * rr - p.x) * (0.045 * g) * dt;
+        p.y += (cy + Math.sin(a) * rr * 0.88 - p.y) * (0.045 * g) * dt;
+      } else {
+        p.y += p.v * dt; p.x += (wind * p.d * 0.7 + Math.sin(p.ph) * 0.35 * p.d) * dt;
+      }
+      p.ph += p.fr * .022 * dt; p.r += p.vr * .024 * dt;
+      if (p.y > H + 35) reset(p, false);
+      ctx.save(); ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x + Math.sin(p.ph) * p.am * (1 - g * 0.8), p.y); ctx.rotate(p.r);
+      ctx.scale(1, Math.abs(Math.cos(p.tl + p.ph * .85)) * .68 + .32);
+      ctx.fillStyle = p.c; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * .6, -p.s * .3, 0, p.s); ctx.quadraticCurveTo(-p.s * .6, -p.s * .3, 0, -p.s); ctx.fill(); ctx.restore();
+    });
+    raf = requestAnimationFrame(loop);
+  };
+  const sync = () => { const s = inView && !document.hidden; if (s && !on) { on = true; last = performance.now(); raf = requestAnimationFrame(loop); } else if (!s && on) { on = false; cancelAnimationFrame(raf); } };
+  size(); for (let i = 0; i < N; i++) { const p = {}; reset(p, true); P.push(p); }
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }).observe(canvas);
+  document.addEventListener('visibilitychange', sync);
+  return ctrl;
+}
+petals($('#haldiPetals'), { count: 32, size: [7, 14], speed: [.35, 1.0], colors: ['#E7A92E', '#F2BC42', '#D98F1C', '#C9741A'] });
+const finalePetals = petals($('#petals'), { count: 34, size: [6, 13], speed: [.32, .85], colors: ['#E7A92E', '#F2BC42', '#D98F1C', '#B83A2E'], finaleShape: true });
+
+/* ------------------------------------------------------------------ */
+/* GSAP + ScrollTrigger + Lenis Choreography                           */
+/* ------------------------------------------------------------------ */
+function bindAnchors(scrollTo, yOf) {
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    e.preventDefault(); scrollTo(yOf(t));
+  }));
+}
+if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+  html.classList.remove('pre');
+  bindAnchors(y => window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }), t => t.getBoundingClientRect().top + scrollY);
+  return;
+}
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+let lenis = null;
+if (!reduce && typeof Lenis !== 'undefined') {
+  /* lower lerp = softer, longer glide; higher = snappier */
+  lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.95, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+/* Lenis already eases the wheel, so scroll-linked scenes follow it closely instead of lagging twice */
+const SCRUB = lenis && fine ? 0.35 : 0.8, EARLY = lenis && fine ? 0 : 1;
+
+const bar = $('#bar'), dotNav = $('#dotNav');
+const ids = ['hero', 'invitation', 'families', 'celebrations', 'antarpat', 'venue', 'finale'];
+const secs = ids.map(i => document.getElementById(i)), dots = $$('.dots a'), anchors = {};
+let ys = [];
+const yOf = t => anchors[t.id] ? anchors[t.id].start : t.getBoundingClientRect().top + window.scrollY;
+const cacheYs = () => { ys = secs.map(yOf); };
+ScrollTrigger.addEventListener('refresh', cacheYs);
+addEventListener('resize', () => requestAnimationFrame(cacheYs), { passive: true });
+ScrollTrigger.create({
+  start: 0, end: 'max',
+  onUpdate: self => {
+    bar.style.transform = 'scaleX(' + self.progress + ')';
+    if (dotNav) dotNav.style.setProperty('--dp', self.progress.toFixed(4));
+    const y = (lenis ? lenis.scroll : window.scrollY) + innerHeight * .45;
+    let k = 0; ys.forEach((v, i) => { if (y >= v) k = i; });
+    dots.forEach((d, i) => d.classList.toggle('on', i === k));
+  }
+});
+bindAnchors(y => lenis ? lenis.scrollTo(y, { duration: 1.4, force: true }) : window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }), yOf);
+
+/* Cursor (native fallback; only hides cursor after ring initializes on fine pointers) + magnetic + 3D tilt */
+if (fine && !reduce) {
+  const dot = $('.cur-dot'), ring = $('.cur-ring');
+  const dx = gsap.quickTo(dot, 'x', { duration: .07 }), dy = gsap.quickTo(dot, 'y', { duration: .07 });
+  const rx = gsap.quickTo(ring, 'x', { duration: .42, ease: 'power3.out' }), ry = gsap.quickTo(ring, 'y', { duration: .42, ease: 'power3.out' });
+  let ringReady = false;
+  addEventListener('pointermove', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (!ringReady) { gsap.set([dot, ring], { x: e.clientX, y: e.clientY, scale: 1 }); ringReady = true; html.classList.add('cursor'); }
+    dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+  }, { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Tab') html.classList.remove('cursor'); }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    const inter = !!(e.target.closest && e.target.closest('a,button,.tilt'));
+    ring.classList.toggle('big', inter);
+    gsap.to(ring, { scale: inter ? 1.68 : 1, duration: inter ? 0.55 : 0.4, ease: inter ? 'elastic.out(1, 0.55)' : 'power3.out', overwrite: 'auto' });
+  });
+  $$('.mag').forEach(b => {
+    const bx = gsap.quickTo(b, 'x', { duration: .45, ease: 'power3.out' }), by = gsap.quickTo(b, 'y', { duration: .45, ease: 'power3.out' });
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * .22); by((e.clientY - r.top - r.height / 2) * .32); });
+    b.addEventListener('pointerleave', () => { bx(0); by(0); });
+  });
+  if (!lowPower) $$('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      gsap.to(el, { rotationY: px * 11, rotationX: -py * 11, transformPerspective: 1000, duration: .45, ease: 'power2.out', overwrite: 'auto' });
+    });
+    el.addEventListener('pointerleave', () => gsap.to(el, { rotationX: 0, rotationY: 0, duration: .75, ease: 'power3.out', overwrite: 'auto' }));
+  });
+}
+
+/* Hero entrance */
+if (!reduce) {
+  gsap.set('.h-el', { autoAlpha: 0 });
+  html.classList.remove('pre');
+  gsap.set([T.hH, T.hA].flat(), { filter: 'blur(8px)', yPercent: 32, autoAlpha: 0 });
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  tl.from('#heroArch', { scale: 0.9, rotationX: 12, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.25)' }, 0.1)
+    .to('.hero-center .eyebrow', { autoAlpha: 1, y: 0, duration: 0.55 }, 0.65)
+    .to('.mono', { autoAlpha: 1, duration: 0.01 }, 0.85)
+    .from('.mono span,.mono i', { scale: .5, autoAlpha: 0, duration: 0.65, stagger: .09, ease: 'back.out(1.6)' }, 0.85)
+    .set('#nmH', { autoAlpha: 1 }, 1.05)
+    .to(T.hH, { filter: 'blur(0px)', yPercent: 0, autoAlpha: 1, duration: 0.85, stagger: .05, clearProps: 'filter' }, 1.05)
+    .to('.hero-names .amp', { autoAlpha: 1, duration: 0.01 }, 1.4)
+    .from('.hero-names .amp', { scale: 0, duration: 0.6, ease: 'back.out(2.2)' }, 1.4)
+    .set('#nmA', { autoAlpha: 1 }, 1.55)
+    .to(T.hA, { filter: 'blur(0px)', yPercent: 0, autoAlpha: 1, duration: 0.85, stagger: .05, clearProps: 'filter' }, 1.55)
+    .to(['.hero-sub', '.hero-date'], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.16 }, 2.0)
+    .set('#heroMr', { autoAlpha: 1 }, 2.35)
+    .from(T.hMr, { yPercent: 115, duration: 0.7, stagger: .09 }, 2.35)
+    .to('.cue', { autoAlpha: 1, duration: 0.6 }, 2.8);
+}
+
+/* Scroll choreography */
+function drawFrame(tl, sel, at, dur) {
+  const f = $(sel); if (!f) return; dur = dur || 1.1;
+  tl.from($$('.t,.b', f), { scaleX: 0, duration: dur, ease: 'power3.inOut' }, at)
+    .from($$('.l,.r', f), { scaleY: 0, duration: dur, ease: 'power3.inOut' }, at)
+    .from($$('svg', f), { scale: 0, autoAlpha: 0, duration: 0.5, ease: 'back.out(2)', stagger: .04 }, at + dur * .6);
+}
+const mm = gsap.matchMedia();
+mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 901px)' }, ctx => {
+  const { motion, desktop } = ctx.conditions;
+  if (!motion) return;
+  const cleanups = [];
+
+  gsap.to('#heroStage', { yPercent: -6, scale: 1.07, opacity: .16, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: SCRUB } });
+
+  const pt = gsap.timeline({ scrollTrigger: { trigger: '#patrika', start: 'top 72%' }, defaults: { ease: 'power4.out' } });
+  drawFrame(pt, '#patrika .pz', 0, 1.2);
+  pt.from('.kalash-3d', { y: 26, scale: .75, autoAlpha: 0, duration: 1.0, ease: 'back.out(1.4)' }, 0.15)
+    .from(T.patTitle, { yPercent: 115, duration: 0.75, stagger: .09 }, 0.45)
+    .from(T.patEy, { yPercent: 120, duration: 0.45, stagger: .02 }, 0.65)
+    .from(T.patLines[0], { yPercent: 120, duration: 0.7, stagger: .015 }, 0.85)
+    .from(T.patLines[1], { yPercent: 120, duration: 0.7, stagger: .012 }, 1.15)
+    .from(T.patNames[0], { rotationX: -75, y: 20, autoAlpha: 0, transformPerspective: 700, duration: 0.75, stagger: .026 }, 1.45)
+    .from('.pat-amp', { scale: 0, autoAlpha: 0, duration: 0.55, ease: 'back.out(2.2)' }, 1.85)
+    .from(T.patNames[1], { rotationX: -75, y: 20, autoAlpha: 0, transformPerspective: 700, duration: 0.75, stagger: .026 }, 2.0);
+
+  const famCascade = (tl, sel, at, tiltDeg) => {
+    tl.from(['.ph', '.fam-role', '.fam-name', '.fam-par'].map(s => $(sel + ' ' + s)).filter(Boolean),
+      { y: 22, rotation: tiltDeg, autoAlpha: 0, filter: 'blur(6px)', duration: 0.7, stagger: 0.08, ease: 'power4.out', clearProps: 'filter' }, at);
+  };
+  if (desktop) {
+    const ft = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#families', start: 'top top', end: '+=160%', scrub: SCRUB, pin: true, anticipatePin: EARLY } });
+    anchors.families = ft.scrollTrigger; cleanups.push(() => delete anchors.families);
+    ft.from('.fam-head > *', { y: 24, autoAlpha: 0, stagger: .08, duration: 0.45 }, 0)
+      .from('.fam-l', { xPercent: -26, autoAlpha: 0, duration: 1.0, ease: 'power2.out' }, 0.15)
+      .from('.fam-r', { xPercent: 26, autoAlpha: 0, duration: 1.0, ease: 'power2.out' }, 0.15);
+    drawFrame(ft, '.fam-l .pz', 0.65, 1.0); drawFrame(ft, '.fam-r .pz', 0.65, 1.0);
+    famCascade(ft, '.fam-l', 0.9, -2.5); famCascade(ft, '.fam-r', 1.05, 2.5);
+    ft.from('.fam-mid .line', { scaleY: 0, duration: 0.7, ease: 'power2.inOut' }, 1.2)
+      .from('.coin-3d', { autoAlpha: 0, scale: 0.4, rotationY: 180, duration: 1.0, ease: 'back.out(1.4)' }, 1.35)
+      .to({}, { duration: 0.8 }, 2.6);
+  } else {
+    gsap.from('.fam-head > *', { y: 22, autoAlpha: 0, stagger: .08, duration: 0.7, scrollTrigger: { trigger: '.fam-head', start: 'top 85%' } });
+    [['.fam-l', -36, -2.5], ['.fam-r', 36, 2.5]].forEach(([s, x, deg]) => {
+      const t = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 80%' }, defaults: { ease: 'power4.out' } });
+      t.from(s, { x, autoAlpha: 0, duration: 0.8 }, 0); drawFrame(t, s + ' .pz', 0.2, 0.9); famCascade(t, s, 0.3, deg);
+    });
+  }
+
+  let hT = null; const track = $('#track');
+  if (desktop) {
+    const svg = $('.thread-h svg'), base = $('.base', svg), prog = $('.prog', svg);
+    prog.setAttribute('stroke-dasharray', '1');
+    const buildThread = () => {
+      const W = innerWidth, tot = W * 4; svg.setAttribute('viewBox', '0 0 ' + tot + ' 60'); let d = '';
+      for (let x = 0; x <= tot; x += W / 24) d += (x ? 'L' : 'M') + x.toFixed(1) + ' ' + (30 + 13 * Math.sin(2 * Math.PI * (x - W * .5) / W)).toFixed(1);
+      base.setAttribute('d', d); prog.setAttribute('d', d);
+    };
+    buildThread(); prog.style.strokeDashoffset = .875;
+    ScrollTrigger.addEventListener('refreshInit', buildThread); cleanups.push(() => ScrollTrigger.removeEventListener('refreshInit', buildThread));
+    const dist = () => track.scrollWidth - innerWidth;
+    hT = gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '#celebrations', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: SCRUB, invalidateOnRefresh: true, anticipatePin: EARLY,
+        snap: lenis ? undefined : { snapTo: 1 / 3, duration: { min: 0.35, max: 0.85 }, delay: 0.08, ease: 'power3.inOut' } }
+    });
+    hT.eventCallback('onUpdate', () => { prog.style.strokeDashoffset = .875 - .75 * hT.progress(); });
+    /* Settle on the nearest ceremony through Lenis itself, so the snap never fights the smooth scroll */
+    if (lenis) {
+      let idle = 0;
+      const settle = () => {
+        const st = hT.scrollTrigger, y = lenis.scroll;
+        if (!st || y <= st.start + 2 || y >= st.end - 2) return;
+        const to = st.start + Math.round((y - st.start) / (st.end - st.start) * 3) / 3 * (st.end - st.start);
+        if (Math.abs(to - y) > 2) lenis.scrollTo(to, { duration: 1.1, easing: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2 });
+      };
+      const onScroll = () => { clearTimeout(idle); idle = setTimeout(settle, 160); };
+      lenis.on('scroll', onScroll); cleanups.push(() => { clearTimeout(idle); lenis.off('scroll', onScroll); });
+    }
+    anchors.celebrations = hT.scrollTrigger; cleanups.push(() => delete anchors.celebrations);
+  } else {
+    gsap.to('.cel-thread-v i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#ev-engagement', endTrigger: '#ev-wedding', start: 'top 60%', end: 'bottom 70%', scrub: SCRUB } });
+  }
+  gsap.from(T.celTitle, { yPercent: 115, duration: 0.85, stagger: .04, ease: 'power4.out', scrollTrigger: { trigger: '#celebrations', start: 'top 65%' } });
+
+  ['#ev-engagement', '#ev-haldi', '#ev-wedding'].forEach((id, i) => {
+    const p = $(id), day = $('.ev-day', p), to = +day.dataset.to, o = { v: 0 };
+    const tl = gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: hT || undefined, start: desktop ? 'left 68%' : 'top 76%', toggleActions: 'play none none none' }, defaults: { ease: 'power4.out' } });
+    tl.from($('.node', p), { scale: 0, duration: 0.45, ease: 'back.out(2.6)' }, 0)
+      .from(T.evMr[i], { yPercent: 115, duration: 0.65, stagger: .06 }, 0.1)
+      .fromTo(o, { v: 0 }, { v: to, duration: 1.0, onUpdate: () => { day.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, 0.14)
+      .from(T.evTitles[i], { yPercent: 115, duration: 0.7, stagger: .035 }, 0.25)
+      .from($$('.ev-row', p), { autoAlpha: 0, y: 16, stagger: .09, duration: 0.65 }, 0.55)
+      .from($('.cal', p), { autoAlpha: 0, y: 14, duration: 0.5 }, 0.82)
+      .from($('.pnl-vis', p), { scale: 0.82, autoAlpha: 0, duration: 1.0 }, 0.2);
+  });
+
+  const dxOf = (el, sign) => () => {
+    const c = $('.ap-center'), cc = el.offsetLeft + el.offsetWidth / 2 - c.offsetWidth / 2;
+    return sign * Math.min(innerWidth * .92, 900) / 4 - cc;
+  };
+  const apH = $('#apH'), apA = $('#apA');
+  const at = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#antarpat', start: 'top top', end: '+=' + (desktop ? 300 : 250) + '%', scrub: SCRUB, pin: true, anticipatePin: EARLY } });
+  anchors.antarpat = at.scrollTrigger; cleanups.push(() => delete anchors.antarpat);
+  at.from('#apEy', { autoAlpha: 0, duration: 0.4 }, 0.15)
+    .fromTo('#apCloth', { y: () => innerHeight * 1.1 }, { y: 0, duration: 1.2, ease: 'power2.out' }, 0.05)
+    .from('#apGlow', { opacity: .08, scale: .55, duration: 1.1 }, 0.05);
+  drawFrame(at, '.ap-half.l .pz', 0.9, 0.9); drawFrame(at, '.ap-half.r .pz', 0.9, 0.9);
+  const tH = gsap.fromTo(apH, { x: dxOf(apH, -1) }, { x: 0, duration: 1.35, ease: 'power2.inOut', paused: true });
+  const tA = gsap.fromTo(apA, { x: dxOf(apA, 1) }, { x: 0, duration: 1.35, ease: 'power2.inOut', paused: true });
+  const reX = () => { tH.invalidate(); tA.invalidate(); };
+  ScrollTrigger.addEventListener('refreshInit', reX); cleanups.push(() => ScrollTrigger.removeEventListener('refreshInit', reX));
+  at.add(tH, 3.6).add(tA, 3.6)
+    .from(T.apH.concat(T.apA), { rotationX: -75, y: 20, autoAlpha: 0, transformPerspective: 700, duration: 0.7, stagger: .04 }, 1.5)
+    .to('.ap-half.l', { rotationY: 78, scaleX: .12, duration: 1.7, ease: 'back.out(1.25)' }, 2.5)
+    .to('.ap-half.r', { rotationY: -78, scaleX: .12, duration: 1.7, ease: 'back.out(1.25)' }, 2.5)
+    .fromTo('#apNames', { scale: 0.94 }, { scale: 1.07, duration: 1.1, ease: 'power2.out' }, 2.8)
+    .to('#apNames', { scale: 1, duration: 0.9, ease: 'power2.inOut' }, 4.2)
+    .to('#apGlow', { opacity: 1, scale: 1.3, duration: 1.3 }, 2.6)
+    .from('#apAmp', { scale: 0, autoAlpha: 0, duration: 0.65, ease: 'back.out(2.2)' }, 4.5)
+    .from(T.apLine, { yPercent: 115, duration: 0.75, stagger: .11, ease: 'power4.out' }, 5.0)
+    .to({}, { duration: 0.75 }, 5.9);
+
+  const vt = gsap.timeline({ scrollTrigger: { trigger: '#venue', start: 'top 64%' }, defaults: { ease: 'power4.out' } });
+  vt.from('#vframe', { autoAlpha: 0, scale: 0.92, rotationY: -12, duration: 1.2 }, 0)
+    .from('.venue .eyebrow', { autoAlpha: 0, y: 12, duration: 0.4 }, 0.2)
+    .from(T.vName, { yPercent: 115, duration: 0.7, stagger: .028 }, 0.35)
+    .from(T.vCity, { yPercent: 115, duration: 0.9, stagger: .05 }, 0.55)
+    .from('.v-when,.v-addr,.venue .btn,.vcap', { y: 18, autoAlpha: 0, duration: 0.7, stagger: .1 }, 0.95);
+
+  const ft2 = gsap.timeline({ scrollTrigger: { trigger: '#finale', start: 'top 65%' }, defaults: { ease: 'power4.out' } });
+  ft2.from(T.finMr, { yPercent: 115, duration: 0.9, stagger: .15 }, 0.2)
+    .from('.fin-r', { y: 22, autoAlpha: 0, duration: 0.8, stagger: .18 }, 0.75)
+    .add(() => {
+      if (!finalePetals) return;
+      gsap.to(finalePetals, { gather: 1, duration: 1.6, ease: 'power2.inOut' });
+      gsap.to(finalePetals, { gather: 0, duration: 2.2, ease: 'power2.inOut', delay: 2.6 });
+    }, 1.35)
+    .from('.flour-wrap i', { scaleX: 0, duration: 1.2, ease: 'power2.inOut' }, 1.4)
+    .from('.flour-wrap b', { scale: 0, duration: 0.6, ease: 'back.out(2.2)' }, 1.8);
+
+  return () => cleanups.forEach(f => f());
+});
+
+const refresh = () => ScrollTrigger.refresh();
+addEventListener('load', refresh);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+requestAnimationFrame(cacheYs);
+});
+</script>
+</body>
+</html>
