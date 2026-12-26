@@ -279,7 +279,7 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
 /* ============ 5. ANTARPAT (3D Folding Silk Curtains) ============ */
 .antarpat{position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#4a1626,var(--wine) 70%,#1b070e);perspective:1400px}
 .ap-glow{position:absolute;left:50%;top:50%;width:min(130vw,1000px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,rgba(228,203,147,.5) 0%,rgba(231,169,46,.2) 34%,transparent 64%)}
-.ap-cloth{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(92vw,900px);height:min(72svh,600px);display:flex;z-index:2;transform-style:preserve-3d}
+.ap-cloth{position:absolute;inset:0;display:flex;z-index:4;transform-style:preserve-3d}
 .ap-half{position:relative;flex:1;overflow:hidden;background:var(--paithani),linear-gradient(180deg,#6b3d61,#3d1f36);box-shadow:0 28px 70px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.28)}
 .ap-half.l{transform-origin:0 50%}
 .ap-half.r{transform-origin:100% 50%}
@@ -292,11 +292,16 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
 .ap-half.l .pz .t,.ap-half.l .pz .b{right:0}
 .ap-half.r .pz .t,.ap-half.r .pz .b{left:0}
 .ap-half .pz::after{display:none}
-.ap-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;pointer-events:none;transform-style:preserve-3d}
+/* theatre drape drawn on canvas, takes over once the curtain starts to part */
+.ap-drape{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(0,0,0,.5))}
+.ap-photo{position:relative;flex:none;height:min(36svh,86vw);aspect-ratio:4/5;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--gold-l);box-shadow:0 0 0 6px rgba(56,18,31,.7),0 0 0 7px var(--gold-d),0 24px 60px rgba(0,0,0,.55);background:linear-gradient(180deg,#5b2535,#2a0b14);display:grid;place-items:center}
+.ap-photo span{font-family:var(--names);font-size:2.4rem;color:var(--gold-l)}
+.ap-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-center{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;pointer-events:none;transform-style:preserve-3d}
 .ap-names{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2vw,1.4rem);font-family:var(--names);font-size:clamp(1.95rem,6.6vw,5rem);line-height:1.1;color:var(--ivory);text-shadow:0 6px 28px rgba(20,4,10,.95),0 0 8px rgba(228,203,147,.35);white-space:nowrap}
 .ap-names .amp{color:var(--gold-l);font-size:.7em}
 .ap-line{font-family:var(--deva);font-weight:500;font-size:clamp(1.05rem,3vw,1.9rem);line-height:1.6;color:var(--gold-l);text-align:center;padding:0 1rem;max-width:44rem;text-shadow:0 2px 14px rgba(20,4,10,.95)}
-.ap-eyebrow{position:absolute;bottom:clamp(1.2rem,4svh,2.4rem);left:0;right:0;text-align:center;z-index:5}
+.ap-eyebrow{position:absolute;bottom:clamp(1.2rem,4svh,2.4rem);left:0;right:0;text-align:center;z-index:2}
 
 /* ============ 6. VENUE (3D Extruded Wada Courtyard Diorama) ============ */
 .venue{position:relative;background:var(--ivory);color:var(--ink);padding:clamp(5rem,10vw,8rem) 1.25rem;overflow:hidden}
@@ -529,6 +534,8 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
     <div class="ap-half r"><div class="pleat"></div><div class="pz"></div></div>
   </div>
   <div class="ap-center">
+    <!-- PHOTO: images/couple.jpg (portrait, 4:5) -->
+    <div class="ap-photo" id="apPhoto"><span aria-hidden="true">H &amp; A</span><img src="images/couple.jpg" alt="Harshad and Ankita together" onerror="this.remove()"></div>
     <div class="ap-names" id="apNames"><span class="ap-h" id="apH">Harshad</span><span class="amp" id="apAmp">&amp;</span><span class="ap-a" id="apA">Ankita</span></div>
     <p class="ap-line" id="apLine" lang="mr">दोन जीव, एक नातं, सात जन्मांची साथ.</p>
   </div>
@@ -1451,10 +1458,64 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
     return sign * Math.min(innerWidth * .92, 900) / 4 - cc;
   };
   const apH = $('#apH'), apA = $('#apA');
+  const cloth = $('#apCloth'), cv = document.createElement('canvas'), ctx2 = cv.getContext('2d');
+  cv.className = 'ap-drape'; cloth.appendChild(cv);
+  const motif = new Image(); let weave = null;
+  motif.onload = () => { weave = ctx2.createPattern(motif, 'repeat'); renderDrape(); };
+  motif.src = getComputedStyle(document.documentElement).getPropertyValue('--paithani').trim().replace(/^url\(["']?|["']?\)$/g, '');
+  const drape = { p: 0 }, N = 14, ROWS = 28, clamp01 = gsap.utils.clamp(0, 1);
+  const renderDrape = () => {
+    const p = drape.p, show = clamp01(p / .07);
+    cv.style.opacity = show;
+    $$('.ap-half').forEach(h => h.style.opacity = show < 1 ? 1 : 0);
+    if (!p) return;
+    const W = cloth.offsetWidth, H = cloth.offsetHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    ctx2.setTransform(d, 0, 0, d, 0, 0); ctx2.clearRect(0, 0, W, H);
+    const swell = Math.sin(Math.PI * p), time = gsap.ticker.time;
+    [1, -1].forEach(dir => {
+      // v: 0 = rod, 1 = hem. The top leads and the hem trails behind.
+      const rows = Array.from({ length: ROWS + 1 }, (_, r) => {
+        const v = r / ROWS, t = clamp01(p * 1.5 - v * .5), e = t * t * (3 - 2 * t);
+        const tied = .1 + .32 * (v - .6) * (v - .6); // pinched waist, flared hem
+        return { v, e, w: 1 + (tied - 1) * e };
+      });
+      const point = (k, r) => {
+        const { v, e, w } = rows[r], u = k / N;
+        const sway = Math.sin(time * 2.6 - v * 4.5 + k * .7) * W * .014 * swell * v * u;
+        const x = W / 2 * w * u + sway;
+        const hem = r === ROWS ? -Math.abs(Math.sin(k * 1.9)) * 9 * e : 0;
+        return [dir > 0 ? x : W - x, v * (H + 4) + hem];
+      };
+      for (let k = 0; k < N; k++) {
+        ctx2.beginPath();
+        for (let r = 0; r <= ROWS; r++) ctx2.lineTo(...point(k, r));
+        const mid = (point(k, ROWS)[0] + point(k + 1, ROWS)[0]) / 2;
+        ctx2.quadraticCurveTo(mid, H + 6 * rows[ROWS].e, ...point(k + 1, ROWS));
+        for (let r = ROWS; r >= 0; r--) ctx2.lineTo(...point(k + 1, r));
+        ctx2.closePath();
+        const x0 = point(k, ROWS / 2)[0], x1 = point(k + 1, ROWS / 2)[0];
+        const g = ctx2.createLinearGradient(x0, 0, x1, 0);
+        g.addColorStop(0, '#2a1025'); g.addColorStop(.45, k % 2 ? '#6b3d61' : '#7d4770'); g.addColorStop(1, '#331530');
+        ctx2.fillStyle = g; ctx2.fill();
+        if (weave) { ctx2.globalAlpha = .55; ctx2.fillStyle = weave; ctx2.fill(); ctx2.globalAlpha = 1; }
+      }
+      const gold = ctx2.createLinearGradient(0, 0, 0, H);
+      gold.addColorStop(0, '#8f6c2f'); gold.addColorStop(.5, '#e4cb93'); gold.addColorStop(1, '#8f6c2f');
+      ctx2.strokeStyle = gold; ctx2.lineWidth = 7; ctx2.beginPath();
+      for (let r = 0; r <= ROWS; r++) ctx2.lineTo(...point(N, r));
+      ctx2.stroke();
+      ctx2.fillStyle = gold; ctx2.fillRect(dir > 0 ? 0 : W / 2, 0, W / 2 * rows[0].w, 6);
+    });
+  };
+  // keep the cloth swaying even when the guest pauses mid-scroll
+  const flutter = () => { if (drape.p > 0.001 && drape.p < 0.999) renderDrape(); };
+  gsap.ticker.add(flutter); ScrollTrigger.addEventListener('refresh', renderDrape);
+  cleanups.push(() => { gsap.ticker.remove(flutter); ScrollTrigger.removeEventListener('refresh', renderDrape); cv.remove(); $$('.ap-half').forEach(h => h.style.opacity = ''); });
+  const lift = () => ($('#apPhoto').offsetHeight + parseFloat(getComputedStyle($('.ap-center')).rowGap)) / -2;
   const at = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#antarpat', start: 'top top', end: '+=' + (desktop ? 300 : 250) + '%', scrub: SCRUB, pin: true, anticipatePin: EARLY } });
   anchors.antarpat = at.scrollTrigger; cleanups.push(() => delete anchors.antarpat);
   at.from('#apEy', { autoAlpha: 0, duration: 0.4 }, 0.15)
-    .fromTo('#apCloth', { y: () => innerHeight * 1.1 }, { y: 0, duration: 1.2, ease: 'power2.out' }, 0.05)
     .from('#apGlow', { opacity: .08, scale: .55, duration: 1.1 }, 0.05);
   drawFrame(at, '.ap-half.l .pz', 0.9, 0.9); drawFrame(at, '.ap-half.r .pz', 0.9, 0.9);
   const tH = gsap.fromTo(apH, { x: dxOf(apH, -1) }, { x: 0, duration: 1.35, ease: 'power2.inOut', paused: true });
@@ -1463,8 +1524,9 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
   ScrollTrigger.addEventListener('refreshInit', reX); cleanups.push(() => ScrollTrigger.removeEventListener('refreshInit', reX));
   at.add(tH, 3.6).add(tA, 3.6)
     .from(T.apH.concat(T.apA), { rotationX: -75, y: 20, autoAlpha: 0, transformPerspective: 700, duration: 0.7, stagger: .04 }, 1.5)
-    .to('.ap-half.l', { rotationY: 78, scaleX: .12, duration: 1.7, ease: 'back.out(1.25)' }, 2.5)
-    .to('.ap-half.r', { rotationY: -78, scaleX: .12, duration: 1.7, ease: 'back.out(1.25)' }, 2.5)
+    .to(drape, { p: 1, duration: 3.2, ease: 'sine.inOut', onUpdate: renderDrape }, 1.2)
+    .fromTo('#apPhoto', { autoAlpha: 0, y: 50, scale: .92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 2.1, ease: 'sine.out' }, 2.6)
+    .fromTo(['#apNames', '#apLine'], { y: lift }, { y: 0, duration: 2.1, ease: 'sine.inOut' }, 2.6)
     .fromTo('#apNames', { scale: 0.94 }, { scale: 1.07, duration: 1.1, ease: 'power2.out' }, 2.8)
     .to('#apNames', { scale: 1, duration: 0.9, ease: 'power2.inOut' }, 4.2)
     .to('#apGlow', { opacity: 1, scale: 1.3, duration: 1.3 }, 2.6)
