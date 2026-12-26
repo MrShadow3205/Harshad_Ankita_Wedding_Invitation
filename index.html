@@ -357,6 +357,18 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
 .flour-wrap i{position:relative;flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l))}
 .flour-wrap i:last-child{background:linear-gradient(270deg,transparent,var(--gold-l))}
 .flour-wrap b{position:relative;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d6,#c49a54 62%,#6e4d16);box-shadow:0 0 22px rgba(228,203,147,.75)}
+.ev-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+@media (max-width:900px){
+  .ev-rows .ev-row:has(use[href="#i-pin"]){font-size:.76rem}
+  .ev-actions .btn{padding:.75rem 1.2rem}
+}
+/* venue: square photo slider */
+.vwrap{width:min(100%,480px)}
+.vwrap .v-diorama{width:100%;height:auto;min-height:0;aspect-ratio:1/1;border-radius:18px}
+.v-slides{position:absolute;inset:0;z-index:20;overflow:hidden;border-radius:inherit;pointer-events:none}
+.v-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.4s ease,transform 6s ease-out}
+.v-slides img.on{opacity:1;transform:scale(1)}
+@media (max-width:900px){.vwrap{width:min(100%,420px)}}
 </style>
 </head>
 <body>
@@ -450,7 +462,7 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
       <div class="pz" aria-hidden="true"></div>
       <div class="ph tilt">
         <!-- PHOTO: images/bride.jpg -->
-        <img src="images/bride.jpg" alt="Ankita Sudhir Raul" onerror="this.remove()">
+        <img src="images/bride.png" alt="Ankita Sudhir Raul" onerror="this.remove()">
         <i class="ph-orb" aria-hidden="true"></i>
       </div>
       <span class="fam-role">The Bride</span>
@@ -485,9 +497,12 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
           <div class="ev-rows">
             <div class="ev-row"><svg class="ic"><use href="#i-cal"/></svg><span>Sunday, 7 February 2027</span></div>
             <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>11:00 AM</span></div>
-            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Gold Finch</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Gold Finch Hotel, Plot No.34, 21, MIDC Central Rd, near Akruti Center Point, Chakala Industrial Area (MIDC), Andheri East, Mumbai, Maharashtra 400093</span></div>
           </div>
+          <div class="ev-actions">
+            <a class="btn btn-dark ev-map" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/LeztdHtd86Eojvyu5"><svg class="ic"><use href="#i-pin"/></svg>Open in Google Maps</a>
           <div class="cal" data-event="engagement"><button type="button" class="btn btn-dark mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-engagement"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-engagement" role="menu" aria-label="Add Engagement to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+          </div>
         </div>
         <div class="pnl-vis"><canvas class="gl-obj" id="glRings" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
       </div>
@@ -504,9 +519,12 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
           <div class="ev-rows">
             <div class="ev-row"><svg class="ic"><use href="#i-cal"/></svg><span>Saturday, 20 February 2027</span></div>
             <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>6:00 PM</span></div>
-            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Shree Sai Society Compound</span></div>
+            <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Shree Sai Society Compound, Jai Bhavani Marg, Sector 18, Nerul, Navi Mumbai, Maharashtra 400706</span></div>
           </div>
+          <div class="ev-actions">
+            <a class="btn btn-dark ev-map" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/HKUo8EdkwC7CdveC9?g_st=aw"><svg class="ic"><use href="#i-pin"/></svg>Open in Google Maps</a>
           <div class="cal" data-event="haldi"><button type="button" class="btn btn-haldi mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-haldi"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-haldi" role="menu" aria-label="Add Haldi to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+          </div>
         </div>
         <div class="pnl-vis"><canvas class="gl-obj" id="glMarigold" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
       </div>
@@ -524,7 +542,10 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
             <div class="ev-row"><svg class="ic"><use href="#i-clock"/></svg><span>12:23 PM</span></div>
             <div class="ev-row"><svg class="ic"><use href="#i-pin"/></svg><span>Joglekar Cottage, Alibaug</span></div>
           </div>
+          <div class="ev-actions">
+            <a class="btn btn-gold ev-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Jogalekar+Cottage+Alibaug,+At+Awas+Taluka,+near+ZP+Marathi+School,+near+Someshwar+Mandir,+Pathak+Ali,+Alibag,+Maharashtra+402208"><svg class="ic"><use href="#i-pin"/></svg>Open in Google Maps</a>
           <div class="cal" data-event="wedding"><button type="button" class="btn btn-gold mag" aria-haspopup="true" aria-expanded="false" aria-controls="cal-menu-wedding"><svg class="ic"><use href="#i-plus"/></svg>Add to Calendar</button><div class="cal-menu" id="cal-menu-wedding" role="menu" aria-label="Add Wedding to calendar"><a role="menuitem" tabindex="-1" class="g" target="_blank" rel="noopener noreferrer">Google Calendar</a><button role="menuitem" tabindex="-1" type="button" class="i">Apple / Outlook (.ics file)</button></div></div>
+          </div>
         </div>
         <div class="pnl-vis"><canvas class="gl-obj" id="glMandap" aria-hidden="true"></canvas><i class="gl-fallback" aria-hidden="true"></i></div>
       </div>
@@ -553,8 +574,8 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
   <div class="venue-in">
     <div class="vwrap">
       <div class="v-diorama tilt" id="vframe" role="img" aria-label="Joglekar Cottage, Alibaug">
-        <!-- PHOTO: images/cottage.jpg -->
-        <img class="v-photo" src="images/cottage.jpg" alt="Joglekar Cottage, Alibaug" onload="document.querySelector('.vcap').textContent='Joglekar Cottage, Alibaug'" onerror="this.remove()">
+        <!-- SLIDER PHOTOS: images/cottage.jpg, venue-1.jpg to venue-4.jpg -->
+        <div class="v-slides" id="vSlides"></div>
         <i class="v-sun"></i>
         <i class="v-hill"></i>
         <i class="v-roof"></i>
@@ -653,8 +674,8 @@ const T = {
 /* Accessible Calendar Disclosure */
 const ADDR = 'Jogalekar Cottage Alibaug, At Awas Taluka, Dist, near ZP Marathi School, near Someshwar Mandir, Pathak Ali, Alibag, Maharashtra 402208';
 const EV = {
-  engagement: { title: 'Harshad & Ankita — Engagement (सगाई)', date: '20270207', s: '110000', e: '140000', loc: 'Gold Finch', file: 'harshad-ankita-engagement.ics', desc: 'Join us for the Engagement ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
-  haldi: { title: 'Harshad & Ankita — Haldi (हल्दी)', date: '20270220', s: '180000', e: '210000', loc: 'Shree Sai Society Compound', file: 'harshad-ankita-haldi.ics', desc: 'Join us for the Haldi ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
+  engagement: { title: 'Harshad & Ankita — Engagement (सगाई)', date: '20270207', s: '110000', e: '140000', loc: 'Gold Finch Hotel, Plot No. 34, 21, MIDC Central Rd, near Akruti Center Point, Chakala Industrial Area (MIDC), Andheri East, Mumbai, Maharashtra 400093', file: 'harshad-ankita-engagement.ics', desc: 'Join us for the Engagement ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
+  haldi: { title: 'Harshad & Ankita — Haldi (हल्दी)', date: '20270220', s: '180000', e: '210000', loc: 'Shree Sai Society Compound, Jai Bhavani Marg, Sector 18, Nerul, Navi Mumbai, Maharashtra 400706', file: 'harshad-ankita-haldi.ics', desc: 'Join us for the Haldi ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul.' },
   wedding: { title: 'Harshad & Ankita — Wedding (विवाह)', date: '20270222', s: '122300', e: '160000', loc: ADDR, file: 'harshad-ankita-wedding.ics', desc: 'Wedding Ceremony of Harshad Rupesh Jadhav & Ankita Sudhir Raul. Auspicious Muhurat: 12:23 PM.' }
 };
 const toastEl = $('#toast'); let toastT, toastRAF;
@@ -1564,6 +1585,30 @@ addEventListener('load', refresh);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
 requestAnimationFrame(cacheYs);
 });
+</script>
+<script>
+// venue slider: missing photos are skipped
+(() => {
+  const box = document.getElementById('vSlides');
+  ['cottage', 'venue-1', 'venue-2', 'venue-3', 'venue-4'].forEach(name => {
+    const img = new Image();
+    img.alt = 'Joglekar Cottage, Alibaug';
+    img.onload = () => {
+      box.appendChild(img);
+      if (!box.querySelector('.on')) img.classList.add('on');
+      document.querySelector('.vcap').textContent = 'Joglekar Cottage, Alibaug';
+    };
+    img.src = `images/${name}.jpg`;
+  });
+  let at = 0;
+  setInterval(() => {
+    const all = box.children;
+    if (all.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    all[at].classList.remove('on');
+    at = (at + 1) % all.length;
+    all[at].classList.add('on');
+  }, 4000);
+})();
 </script>
 </body>
 </html>
