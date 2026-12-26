@@ -262,17 +262,17 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
 .cal-menu a,.cal-menu button{display:block;width:100%;text-align:left;text-decoration:none;background:none;border:0;cursor:pointer;color:var(--ivory);padding:.85rem 1rem;border-radius:11px;font-size:.86rem;letter-spacing:.03em;touch-action:manipulation;transition:background .2s}
 .cal-menu a:hover,.cal-menu button:hover,.cal-menu a:focus-visible,.cal-menu button:focus-visible{background:rgba(228,203,147,.18);outline:2px solid var(--gold-l);outline-offset:-2px}
 @media (max-width:900px){
-  .cel{height:auto;overflow:visible}
-  .cel-track{position:relative;display:block;width:auto}
-  .pnl{display:block;height:auto;min-height:0;padding:4.8rem 1.25rem 4.2rem 3.3rem}
-  .p0{padding:6rem 1.25rem 3.5rem}
-  .pnl-in{grid-template-columns:1fr;width:100%;gap:1.8rem}
-  .pnl-vis{max-width:300px}
-  .thread-h{display:none}
-  .node{left:22px;bottom:auto;top:5.25rem;margin-left:-9px}
-  .p0 .node{display:none}
-  .cel-thread-v{display:block;position:absolute;left:22px;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(196,154,84,.28);z-index:2;pointer-events:none}
-  .cel-thread-v i{display:block;height:100%;background:linear-gradient(var(--gold-d),var(--gold),var(--gold-l));transform-origin:top;transform:scaleY(0)}
+  /* phones: same sideways journey as desktop, one ceremony per screen */
+  .pnl{padding:0 1.1rem;align-content:start;height:100svh}
+  .pnl-in{grid-template-columns:1fr;width:100%;gap:.6rem;align-content:center;height:100svh;padding:1rem 0}
+  .p0 .pnl-in{justify-items:center}
+  .pnl-vis{width:min(62vw,26svh);max-width:none}
+  .ev-tag{margin-bottom:.3rem}
+  .ev-day{font-size:clamp(3rem,8svh,4.4rem)}
+  .ev-title{font-size:clamp(1.8rem,5svh,2.5rem);margin:.1rem 0 .5rem}
+  .ev-rows{gap:.35rem;margin-bottom:.8rem;font-size:.84rem;line-height:1.35}
+  .cal-menu{top:auto;bottom:calc(100% + .6rem)}
+  .thread-h,.node,.cel-thread-v{display:none}
 }
 @media (min-width:901px){.cel-thread-v{display:none}}
 
@@ -292,6 +292,12 @@ section.in-view .cue i,section.in-view .flour-wrap::before,section.in-view .ph::
 .ap-half.l .pz .t,.ap-half.l .pz .b{right:0}
 .ap-half.r .pz .t,.ap-half.r .pz .b{left:0}
 .ap-half .pz::after{display:none}
+@supports (height:100lvh){.antarpat,.cel{height:100lvh}}
+@media (max-width:600px){
+  .antarpat .ap-eyebrow{bottom:calc(100lvh - 100svh + 1.2rem)}
+  .ap-center .ap-photo{height:auto;width:min(74vw,42svh)}
+  .ap-center .ap-names{font-size:2.3rem}
+}
 /* theatre drape drawn on canvas, takes over once the curtain starts to part */
 .ap-drape{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(0,0,0,.5))}
 .ap-photo{position:relative;flex:none;height:min(36svh,86vw);aspect-ratio:4/5;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--gold-l);box-shadow:0 0 0 6px rgba(56,18,31,.7),0 0 0 7px var(--gold-d),0 24px 60px rgba(0,0,0,.55);background:linear-gradient(180deg,#5b2535,#2a0b14);display:grid;place-items:center}
@@ -1406,7 +1412,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
   }
 
   let hT = null; const track = $('#track');
-  if (desktop) {
+  { // sideways on every screen size
     const svg = $('.thread-h svg'), base = $('.base', svg), prog = $('.prog', svg);
     prog.setAttribute('stroke-dasharray', '1');
     const buildThread = () => {
@@ -1436,14 +1442,12 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
       lenis.on('scroll', onScroll); cleanups.push(() => { clearTimeout(idle); lenis.off('scroll', onScroll); });
     }
     anchors.celebrations = hT.scrollTrigger; cleanups.push(() => delete anchors.celebrations);
-  } else {
-    gsap.to('.cel-thread-v i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#ev-engagement', endTrigger: '#ev-wedding', start: 'top 60%', end: 'bottom 70%', scrub: SCRUB } });
   }
   gsap.from(T.celTitle, { yPercent: 115, duration: 0.85, stagger: .04, ease: 'power4.out', scrollTrigger: { trigger: '#celebrations', start: 'top 65%' } });
 
   ['#ev-engagement', '#ev-haldi', '#ev-wedding'].forEach((id, i) => {
     const p = $(id), day = $('.ev-day', p), to = +day.dataset.to, o = { v: 0 };
-    const tl = gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: hT || undefined, start: desktop ? 'left 68%' : 'top 76%', toggleActions: 'play none none none' }, defaults: { ease: 'power4.out' } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: hT || undefined, start: 'left 68%', toggleActions: 'play none none none' }, defaults: { ease: 'power4.out' } });
     tl.from($('.node', p), { scale: 0, duration: 0.45, ease: 'back.out(2.6)' }, 0)
       .from(T.evMr[i], { yPercent: 115, duration: 0.65, stagger: .06 }, 0.1)
       .fromTo(o, { v: 0 }, { v: to, duration: 1.0, onUpdate: () => { day.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, 0.14)
@@ -1477,7 +1481,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
       // v: 0 = rod, 1 = hem. The top leads and the hem trails behind.
       const rows = Array.from({ length: ROWS + 1 }, (_, r) => {
         const v = r / ROWS, t = clamp01(p * 1.5 - v * .5), e = t * t * (3 - 2 * t);
-        const tied = .1 + .32 * (v - .6) * (v - .6); // pinched waist, flared hem
+        const tied = (.1 + .32 * (v - .6) * (v - .6)) * (W < 600 ? .65 : 1); // pinched waist, flared hem
         return { v, e, w: 1 + (tied - 1) * e };
       });
       const point = (k, r) => {
